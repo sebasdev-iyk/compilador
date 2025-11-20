@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Store</title>
+    <style>
+        :root {
+            --color-primario: #3498db;
+            --color-secundario: #2ecc71;
+            --color-fondo: #ecf0f1;
+            --color-texto: #2c3e50;
+            --color-titulos: #34495e;
+        }
+        
+        body {
+            font-family: "Arial", sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            padding: 20px;
+        }
+        
+        h1, h2, h3 {
+            font-family: "Arial", sans-serif;
+            color: var(--color-titulos);
+        }
+        
+        .header {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 20px;
+            text-align: centro;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .producto {
+            border: 2px solid var(--color-secundario);
+            padding: 15px;
+            border-radius: 10px;
+            background-color: white;
+            text-align: center;
+        }
+        
+        .producto img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .precio {
+            color: var(--color-primario);
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        
+        .stock {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .categorias {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .categoria {
+            display: inline-block;
+            background-color: var(--color-secundario);
+            color: white;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 15px;
+            text-decoration: none;
+        }
+        
+        .categoria:hover {
+            background-color: var(--color-primario);
+        }
+        
+        .categoria-producto {
+            margin-top: 10px;
+            font-style: italic;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .productos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Test Store</h1>
+        <p>Tu tienda online de confianza</p>
+    </div>
+
+    <div class="categorias">
+        <h2>Categorías</h2>
+        
+        <a href="#" class="categoria">Technology</a>
+        
+    </div>
+
+    <h2 style="text-align: centro;">Nuestros Productos</h2>
+    <div class="productos-grid">
+        
+        <div class="producto">
+            <h3>Laptop</h3>
+            <img src="http://example.com/laptop.jpg" alt="Laptop">
+            <p>A laptop</p>
+            <div class="precio">999.99 USD</div>
+            <div class="stock">Stock disponible: 10</div>
+            
+            <div class="categoria-producto">Categoría: Technology</div>
+            
+        </div>
+        
+    </div>
+</body>
+</html>

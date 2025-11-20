@@ -1,0 +1,427 @@
+tienda {
+    config {
+        nombre = "SuperMarket Plus" :)
+        moneda = PEN :)
+        idioma = es :)
+    }
+
+    tema {
+        colores {
+            primario = #27ae60 :)
+            secundario = #f39c12 :)
+            fondo = #fdfefe :)
+            texto = #2c3e50 :)
+            titulos = #196f3d :)
+        }
+
+        tipografia {
+            titulos = sans_serif :)
+            cuerpo = sans_serif :)
+        }
+
+        layout {
+            estructura = grid_cuatro :)
+            botones = redondeado :)
+            alineacion = centro :)
+        }
+    }
+
+    // Categorías principales (10)
+    categoria "frutas" {
+        nombre = "Frutas y Verduras" :)
+        descripcion = "Productos frescos todos los días" :)
+        seo_titulo = "Frutas y Verduras | SuperMarket Plus" :)
+        seo_tags = ["frutas", "verduras", "fresco"] :)
+    }
+
+    categoria "lacteos" {
+        nombre = "Lácteos" :)
+        descripcion = "Leche, quesos, yogures y más" :)
+        seo_titulo = "Lácteos | SuperMarket Plus" :)
+        seo_tags = ["leche", "queso", "yogur"] :)
+    }
+
+    categoria "carnes" {
+        nombre = "Carnes y Pescados" :)
+        descripcion = "Cortes frescos de res, pollo y pescado" :)
+        seo_titulo = "Carnes y pescados | SuperMarket Plus" :)
+        seo_tags = ["carne", "pollo", "pescado"] :)
+    }
+
+    categoria "panaderia" {
+        nombre = "Panadería" :)
+        descripcion = "Pan fresco, bollería y pasteles" :)
+        seo_titulo = "Panadería | SuperMarket Plus" :)
+        seo_tags = ["pan", "bollería", "pasteles"] :)
+    }
+
+    categoria "bebidas" {
+        nombre = "Bebidas" :)
+        descripcion = "Refrescos, jugos, aguas y bebidas energéticas" :)
+        seo_titulo = "Bebidas | SuperMarket Plus" :)
+        seo_tags = ["refrescos", "jugos", "bebidas"] :)
+    }
+
+    categoria "limpieza" {
+        nombre = "Limpieza" :)
+        descripcion = "Productos de limpieza para el hogar" :)
+        seo_titulo = "Productos de limpieza | SuperMarket Plus" :)
+        seo_tags = ["limpieza", "hogar", "detergente"] :)
+    }
+
+    categoria "despensa" {
+        nombre = "Despensa" :)
+        descripcion = "Enlatados, pastas, arroces y más" :)
+        seo_titulo = "Despensa | SuperMarket Plus" :)
+        seo_tags = ["arroz", "pasta", "enlatados"] :)
+    }
+
+    categoria "congelados" {
+        nombre = "Congelados" :)
+        descripcion = "Verduras, carnes y comidas listas congeladas" :)
+        seo_titulo = "Congelados | SuperMarket Plus" :)
+        seo_tags = ["congelados", "rápido", "comodidad"] :)
+    }
+
+    categoria "snacks" {
+        nombre = "Snacks" :)
+        descripcion = "Galletas, papas fritas, frutos secos" :)
+        seo_titulo = "Snacks | SuperMarket Plus" :)
+        seo_tags = ["snacks", "papas", "galletas"] :)
+    }
+
+    categoria "ofertas" {
+        nombre = "Ofertas" :)
+        descripcion = "Productos con descuentos especiales" :)
+        seo_titulo = "Ofertas de la semana | SuperMarket Plus" :)
+        seo_tags = ["ofertas", "descuento", "promo"] :)
+    }
+
+    // Frutas y Verduras (4)
+    producto "manzanas-rojas" {
+        nombre = "Manzanas Rojas (1kg)" :)
+        descripcion = "Manzanas rojas frescas por kilo, ideales para jugos y postres" :)
+        categoria = frutas :)
+        imagen = "https://picsum.photos/seed/manzanas/300/200" :)
+        precio = 2.49 :)
+        stock = 200 :)
+        seo_titulo = "Manzanas Rojas | SuperMarket Plus" :)
+        seo_tags = ["manzanas", "frutas", "fresco"] :)
+    }
+
+    producto "bananas" {
+        nombre = "Bananas (1kg)" :)
+        descripcion = "Bananas maduras ideales para loncheras, snacks y batidos" :)
+        categoria = frutas :)
+        imagen = "https://picsum.photos/seed/bananas/300/200" :)
+        precio = 1.99 :)
+        stock = 220 :)
+        seo_titulo = "Bananas frescas | SuperMarket Plus" :)
+        seo_tags = ["bananas", "frutas", "potasio"] :)
+    }
+
+    producto "mix-ensalada" {
+        nombre = "Mix para Ensalada" :)
+        descripcion = "Lechuga, zanahoria, tomate cherry y pepino lavados y listos para servir" :)
+        categoria = frutas :)
+        imagen = "https://picsum.photos/seed/ensalada/300/200" :)
+        precio = 3.99 :)
+        stock = 120 :)
+        seo_titulo = "Mix para ensalada fresca | SuperMarket Plus" :)
+        seo_tags = ["ensalada", "vegetales", "listo para comer"] :)
+    }
+
+    producto "papas-saco" {
+        nombre = "Papas Blancas (5kg)" :)
+        descripcion = "Saco de papas blancas para puré, guisos y frituras" :)
+        categoria = frutas :)
+        imagen = "https://picsum.photos/seed/papas/300/200" :)
+        precio = 4.99 :)
+        stock = 90 :)
+        seo_titulo = "Papas blancas 5kg | SuperMarket Plus" :)
+        seo_tags = ["papas", "verduras", "hogar"] :)
+    }
+
+    // Lácteos (3)
+    producto "leche-entera" {
+        nombre = "Leche Entera 1L" :)
+        descripcion = "Leche entera pasteurizada en envase de 1 litro, lista para el desayuno" :)
+        categoria = lacteos :)
+        imagen = "https://picsum.photos/seed/leche/300/200" :)
+        precio = 1.20 :)
+        stock = 300 :)
+        seo_titulo = "Leche entera 1L | SuperMarket Plus" :)
+        seo_tags = ["leche", "lácteo", "entera"] :)
+    }
+
+    producto "yogur-natural" {
+        nombre = "Yogur Natural 500g" :)
+        descripcion = "Yogur natural sin azúcar añadido, perfecto para combinar con frutas" :)
+        categoria = lacteos :)
+        imagen = "https://picsum.photos/seed/yogur/300/200" :)
+        precio = 1.80 :)
+        stock = 150 :)
+        seo_titulo = "Yogur natural | SuperMarket Plus" :)
+        seo_tags = ["yogur", "natural", "lácteos"] :)
+    }
+
+    producto "queso-gouda" {
+        nombre = "Queso Gouda 400g" :)
+        descripcion = "Queso tipo gouda en bloque para sandwiches y tablas" :)
+        categoria = lacteos :)
+        imagen = "https://picsum.photos/seed/queso/300/200" :)
+        precio = 4.50 :)
+        stock = 80 :)
+        seo_titulo = "Queso gouda | SuperMarket Plus" :)
+        seo_tags = ["queso", "gouda", "lácteos"] :)
+    }
+
+    // Carnes y pescados (3)
+    producto "pechuga-pollo" {
+        nombre = "Pechuga de Pollo (1kg)" :)
+        descripcion = "Pechuga de pollo sin piel lista para cocinar a la plancha u horno" :)
+        categoria = carnes :)
+        imagen = "https://picsum.photos/seed/pollo/300/200" :)
+        precio = 5.99 :)
+        stock = 120 :)
+        seo_titulo = "Pechuga de pollo | SuperMarket Plus" :)
+        seo_tags = ["pollo", "carnes", "proteína"] :)
+    }
+
+    producto "carne-molida" {
+        nombre = "Carne Molida de Res (1kg)" :)
+        descripcion = "Carne molida 90% magra ideal para hamburguesas y guisos" :)
+        categoria = carnes :)
+        imagen = "https://picsum.photos/seed/carne/300/200" :)
+        precio = 6.99 :)
+        stock = 100 :)
+        seo_titulo = "Carne molida de res | SuperMarket Plus" :)
+        seo_tags = ["carne", "res", "molida"] :)
+    }
+
+    producto "filete-pescado" {
+        nombre = "Filetes de Pescado (800g)" :)
+        descripcion = "Filetes de pescado blanco congelado, listos para freír u hornear" :)
+        categoria = carnes :)
+        imagen = "https://picsum.photos/seed/pescado/300/200" :)
+        precio = 7.49 :)
+        stock = 70 :)
+        seo_titulo = "Filetes de pescado | SuperMarket Plus" :)
+        seo_tags = ["pescado", "congelado", "proteína"] :)
+    }
+
+    // Panadería (3)
+    producto "pan-molde" {
+        nombre = "Pan de Molde Integral" :)
+        descripcion = "Pan integral de molde 700g, ideal para tostadas y sandwiches" :)
+        categoria = panaderia :)
+        imagen = "https://picsum.photos/seed/pan-molde/300/200" :)
+        precio = 2.30 :)
+        stock = 130 :)
+        seo_titulo = "Pan de molde integral | SuperMarket Plus" :)
+        seo_tags = ["pan", "integral", "panadería"] :)
+    }
+
+    producto "bollos-dulces" {
+        nombre = "Bollos Dulces (pack 6)" :)
+        descripcion = "Bollos dulces esponjosos recién horneados" :)
+        categoria = panaderia :)
+        imagen = "https://picsum.photos/seed/bollos/300/200" :)
+        precio = 3.10 :)
+        stock = 90 :)
+        seo_titulo = "Bollos dulces | SuperMarket Plus" :)
+        seo_tags = ["bollos", "panadería", "dulce"] :)
+    }
+
+    producto "pastel-chocolate" {
+        nombre = "Pastel de Chocolate" :)
+        descripcion = "Pastel de chocolate 1kg para 8 porciones, perfecto para celebraciones" :)
+        categoria = panaderia :)
+        imagen = "https://picsum.photos/seed/pastel/300/200" :)
+        precio = 9.99 :)
+        stock = 40 :)
+        seo_titulo = "Pastel de chocolate | SuperMarket Plus" :)
+        seo_tags = ["pastel", "chocolate", "postre"] :)
+    }
+
+    // Bebidas (4)
+    producto "agua-1_5" {
+        nombre = "Agua Mineral 1.5L" :)
+        descripcion = "Agua mineral en botella de 1.5 litros para toda la familia" :)
+        categoria = bebidas :)
+        imagen = "https://picsum.photos/seed/agua/300/200" :)
+        precio = 0.99 :)
+        stock = 400 :)
+        seo_titulo = "Agua mineral | SuperMarket Plus" :)
+        seo_tags = ["agua", "bebidas", "hidratar"] :)
+    }
+
+    producto "refresco-cola" {
+        nombre = "Refresco de Cola 2L" :)
+        descripcion = "Refresco sabor cola en botella de 2 litros" :)
+        categoria = bebidas :)
+        imagen = "https://picsum.photos/seed/cola/300/200" :)
+        precio = 1.90 :)
+        stock = 250 :)
+        seo_titulo = "Refresco de cola 2L | SuperMarket Plus" :)
+        seo_tags = ["refresco", "cola", "bebidas"] :)
+    }
+
+    producto "jugo-naranja" {
+        nombre = "Jugo de Naranja 1L" :)
+        descripcion = "Jugo de naranja pasteurizado, sin necesidad de refrigerar antes de abrir" :)
+        categoria = bebidas :)
+        imagen = "https://picsum.photos/seed/jugo-naranja/300/200" :)
+        precio = 2.20 :)
+        stock = 180 :)
+        seo_titulo = "Jugo de naranja | SuperMarket Plus" :)
+        seo_tags = ["jugo", "naranja", "bebidas"] :)
+    }
+
+    producto "bebida-energetica" {
+        nombre = "Bebida Energética 500ml" :)
+        descripcion = "Bebida energética con cafeína y vitaminas para recargar tu día" :)
+        categoria = bebidas :)
+        imagen = "https://picsum.photos/seed/energy/300/200" :)
+        precio = 1.60 :)
+        stock = 140 :)
+        seo_titulo = "Bebida energética | SuperMarket Plus" :)
+        seo_tags = ["energética", "bebida", "cafeína"] :)
+    }
+
+    // Limpieza (3)
+    producto "detergente-liquido" {
+        nombre = "Detergente Líquido 3L" :)
+        descripcion = "Detergente para ropa, aroma fresco y rendimiento hasta 60 lavadas" :)
+        categoria = limpieza :)
+        imagen = "https://picsum.photos/seed/detergente/300/200" :)
+        precio = 5.99 :)
+        stock = 80 :)
+        seo_titulo = "Detergente Líquido | SuperMarket Plus" :)
+        seo_tags = ["detergente", "limpieza", "ropa"] :)
+    }
+
+    producto "limpiador-multisuperficie" {
+        nombre = "Limpiador Multisuperficie 1L" :)
+        descripcion = "Limpia pisos y superficies dejando un agradable aroma cítrico" :)
+        categoria = limpieza :)
+        imagen = "https://picsum.photos/seed/multiuso/300/200" :)
+        precio = 3.49 :)
+        stock = 90 :)
+        seo_titulo = "Limpiador multisuperficie | SuperMarket Plus" :)
+        seo_tags = ["limpiador", "multisuperficie", "hogar"] :)
+    }
+
+    producto "papel-higienico" {
+        nombre = "Papel Higiénico (pack 12)" :)
+        descripcion = "Papel higiénico doble hoja en pack de 12 rollos" :)
+        categoria = limpieza :)
+        imagen = "https://picsum.photos/seed/papel/300/200" :)
+        precio = 4.20 :)
+        stock = 110 :)
+        seo_titulo = "Papel higiénico pack 12 | SuperMarket Plus" :)
+        seo_tags = ["papel higiénico", "baño", "limpieza"] :)
+    }
+
+    // Despensa y congelados (4)
+    producto "arroz-1kg" {
+        nombre = "Arroz Blanco 1kg" :)
+        descripcion = "Arroz de grano largo ideal para guarniciones" :)
+        categoria = despensa :)
+        imagen = "https://picsum.photos/seed/arroz/300/200" :)
+        precio = 1.49 :)
+        stock = 300 :)
+        seo_titulo = "Arroz blanco | SuperMarket Plus" :)
+        seo_tags = ["arroz", "granos", "despensa"] :)
+    }
+
+    producto "pasta-spaghetti" {
+        nombre = "Spaghetti 500g" :)
+        descripcion = "Pasta de trigo duro perfecta para pastas con salsa" :)
+        categoria = despensa :)
+        imagen = "https://picsum.photos/seed/pasta/300/200" :)
+        precio = 1.10 :)
+        stock = 260 :)
+        seo_titulo = "Spaghetti 500g | SuperMarket Plus" :)
+        seo_tags = ["pasta", "spaghetti", "despensa"] :)
+    }
+
+    producto "mezcla-verduras" {
+        nombre = "Mezcla de Verduras Congeladas" :)
+        descripcion = "Mezcla de zanahoria, brócoli y coliflor congelados" :)
+        categoria = congelados :)
+        imagen = "https://picsum.photos/seed/verduras/300/200" :)
+        precio = 2.80 :)
+        stock = 140 :)
+        seo_titulo = "Verduras congeladas | SuperMarket Plus" :)
+        seo_tags = ["verduras", "congelados", "mix"] :)
+    }
+
+    producto "pizza-congelada" {
+        nombre = "Pizza Congelada Pepperoni" :)
+        descripcion = "Pizza lista para horno con abundante pepperoni" :)
+        categoria = congelados :)
+        imagen = "https://picsum.photos/seed/pizza/300/200" :)
+        precio = 4.50 :)
+        stock = 90 :)
+        seo_titulo = "Pizza congelada pepperoni | SuperMarket Plus" :)
+        seo_tags = ["pizza", "congelada", "rápido"] :)
+    }
+
+    // Snacks (3)
+    producto "papas-fritas" {
+        nombre = "Papas Fritas Clásicas" :)
+        descripcion = "Bolsa de papas fritas saladas y crujientes" :)
+        categoria = snacks :)
+        imagen = "https://picsum.photos/seed/snacks/300/200" :)
+        precio = 1.30 :)
+        stock = 220 :)
+        seo_titulo = "Papas fritas clásicas | SuperMarket Plus" :)
+        seo_tags = ["papas fritas", "snacks", "salado"] :)
+    }
+
+    producto "galletas-chocolate" {
+        nombre = "Galletas con Chispas de Chocolate" :)
+        descripcion = "Galletas crujientes con generosas chispas de chocolate" :)
+        categoria = snacks :)
+        imagen = "https://picsum.photos/seed/galletas/300/200" :)
+        precio = 1.90 :)
+        stock = 180 :)
+        seo_titulo = "Galletas de chocolate | SuperMarket Plus" :)
+        seo_tags = ["galletas", "chocolate", "snack"] :)
+    }
+
+    producto "mix-frutos-secos" {
+        nombre = "Mix de Frutos Secos 200g" :)
+        descripcion = "Mix de nueces, almendras y pasas ideal para snacks saludables" :)
+        categoria = snacks :)
+        imagen = "https://picsum.photos/seed/frutos-secos/300/200" :)
+        precio = 3.20 :)
+        stock = 110 :)
+        seo_titulo = "Mix de frutos secos | SuperMarket Plus" :)
+        seo_tags = ["frutos secos", "snack", "saludable"] :)
+    }
+
+    // Ofertas (2)
+    producto "pack-desayuno" {
+        nombre = "Pack Desayuno Ahorro" :)
+        descripcion = "Incluye café molido, pan de molde integral y mermelada con 10% de descuento" :)
+        categoria = ofertas :)
+        imagen = "https://picsum.photos/seed/desayuno/300/200" :)
+        precio = 6.99 :)
+        stock = 60 :)
+        seo_titulo = "Pack desayuno ahorro | SuperMarket Plus" :)
+        seo_tags = ["pack", "descuento", "desayuno"] :)
+    }
+
+    producto "combo-semana" {
+        nombre = "Combo Semana Saludable" :)
+        descripcion = "Selección de frutas, verduras y granos integrales a precio especial" :)
+        categoria = ofertas :)
+        imagen = "https://picsum.photos/seed/semana-fit/300/200" :)
+        precio = 19.99 :)
+        stock = 40 :)
+        seo_titulo = "Combo semana saludable | SuperMarket Plus" :)
+        seo_tags = ["saludable", "promo", "semana"] :)
+    }
+}

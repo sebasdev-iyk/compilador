@@ -1,0 +1,238 @@
+// downloadZipHandler generates and serves a ZIP file with separate HTML, CSS, and JS files
+func downloadZipHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != "GET" {
+		http.Error(w, "Método no permitido", http.StatusMethodNotAllowed)
+		return
+	}
+
+	// Get the current compiled store
+	tiendaData, exists := store.GetTienda()
+	if !exists {
+		http.Error(w, "No hay tienda compilada. Por favor compile primero.", http.StatusBadRequest)
+		return
+	}
+
+	// Extract CSS and JS from the generator
+	cssContent := generator.CSSStyles
+	jsContent := generator.JSScripts
+
+	// Create a buffer to write the ZIP file
+	buf := new(bytes.Buffer)
+	zipWriter := zip.NewWriter(buf)
+
+	// Add index.html to ZIP
+	htmlFile, err := zipWriter.Create("index.html")
+	if err != nil {
+		http.Error(w, "Error al crear archivo HTML en ZIP", http.StatusInternalServerError)
+		return
+	}
+	
+	// Create HTML file that links to external CSS and JS
+	linkedHTML := generateLinkedHTML(tiendaData)
+	_, err = htmlFile.Write([]byte(linkedHTML))
+	if err != nil {
+		http.Error(w, "Error al escribir HTML", http.StatusInternalServerError)
+		return
+	}
+
+	// Add styles.css to ZIP
+	cssFile, err := zipWriter.Create("styles.css")
+	if err != nil {
+		http.Error(w, "Error al crear archivo CSS en ZIP", http.StatusInternalServerError)
+		return
+	}
+	_, err = cssFile.Write([]byte(cssContent))
+	if err != nil {
+		http.Error(w, "Error al escribir CSS", http.StatusInternalServerError)
+		return
+	}
+
+	// Add script.js to ZIP
+	jsFile, err := zipWriter.Create("script.js")
+	if err != nil {
+		http.Error(w, "Error al crear archivo JS en ZIP", http.StatusInternalServerError)
+		return
+	}
+	_, err = jsFile.Write([]byte(jsContent))
+	if err != nil {
+		http.Error(w, "Error al escribir JS", http.StatusInternalServerError)
+		return
+	}
+
+	// Close the ZIP writer
+	err = zipWriter.Close()
+	if err != nil {
+		http.Error(w, "Error al cerrar ZIP", http.StatusInternalServerError)
+		return
+	}
+
+	// Set headers for file download
+	w.Header().Set("Content-Type", "application/zip")
+	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=%s.zip", tiendaData.Config.Nombre))
+	w.Header().Set("Content-Length", fmt.Sprintf("%d", buf.Len()))
+
+	// Write the ZIP file to the response
+	w.Write(buf.Bytes())
+}
+
+// generateLinkedHTML creates an HTML file that links to external CSS and JS files
+func generateLinkedHTML(tiendaData types.Tienda) string {
+	// Create a simplified HTML that links to external files
+	return fmt.Sprintf(`<!DOCTYPE html>
+<html lang="%s">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>%s</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>%s</h1>
+        <div class="header-right">
+            <a href="/cart" class="cart-icon-link">
+                <button class="cart-icon">
+                    <span>🛒</span>
+                    <span class="cart-count">0</span>
+                </button>
+            </a>
+            <div class="auth-container">
+                <button class="auth-btn" id="authBtn">Iniciar sesión/Registrarse</button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="/store#login" class="dropdown-item" id="loginBtn">Iniciar sesión</a>
+                    <a href="/store#register" class="dropdown-item" id="registerBtn">Registrarse</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>%s</h2>
+        <p>Diseña con propósito. Vive con intención.</p>
+    </section>
+
+    <section class="category-filter">
+        <div class="category-list">
+            <button class="category-btn all active" data-category="all">All</button>
+            %s
+        </div>
+    </section>
+
+    <div class="productos-container">
+        <div class="productos-grid">
+            %s
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>%s</h3>
+            <p>Diseña con propósito. Vive con intención.</p>
+            <div class="copyright">
+                © 2025 %s. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeLoginModal">&times;</button>
+            <h2>Iniciar sesión</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña:</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelLoginBtn">Cancelar</button>
+                    <button type="submit" class="btn-primary">Iniciar sesión</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeRegisterModal">&times;</button>
+            <h2>Registrarse</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Nombre:</label>
+                    <input type="text" id="registerName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email:</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña:</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelRegisterBtn">Cancelar</button>
+                    <button type="submit" class="btn-primary">Registrarse</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>`,
+		tiendaData.Config.Idioma,
+		tiendaData.Config.Nombre,
+		tiendaData.Config.Nombre,
+		tiendaData.Config.Nombre,
+		generateCategoryButtons(tiendaData),
+		generateProductCards(tiendaData),
+		tiendaData.Config.Nombre,
+		tiendaData.Config.Nombre,
+	)
+}
+
+// generateCategoryButtons generates HTML for category filter buttons
+func generateCategoryButtons(tiendaData types.Tienda) string {
+	html := ""
+	for id, categoria := range tiendaData.Categorias {
+		html += fmt.Sprintf(`<button class="category-btn" data-category="%s">%s</button>
+            `, id, categoria.Nombre)
+	}
+	return html
+}
+
+// generateProductCards generates HTML for product cards
+func generateProductCards(tiendaData types.Tienda) string {
+	html := ""
+	for _, producto := range tiendaData.Productos {
+		html += fmt.Sprintf(`
+            <div class="producto" data-category="%s">
+                <div class="producto-image-container">
+                    <img src="%s" alt="%s" class="producto-imagen" loading="lazy">
+                </div>
+                <h3 class="producto-nombre">%s</h3>
+                <p class="producto-descripcion">%s</p>
+                <div class="producto-info">
+                    <span class="producto-precio">%.2f %s</span>
+                    <button class="btn-agregar-carrito" data-product-id="%s" data-product-name="%s" data-product-price="%.2f">Add</button>
+                </div>
+            </div>`,
+			producto.Categoria,
+			producto.Imagen,
+			producto.Nombre,
+			producto.Nombre,
+			producto.Descripcion,
+			producto.Precio,
+			tiendaData.Config.Moneda,
+			producto.ID,
+			producto.Nombre,
+			producto.Precio,
+		)
+	}
+	return html
+}

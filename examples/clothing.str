@@ -1,0 +1,422 @@
+tienda {
+    config {
+        nombre = "HypeMode" :)
+        moneda = PEN :)
+        idioma = es :)
+    }
+
+    tema {
+        colores {
+            primario = #2c3e50 :)
+            secundario = #e67e22 :)
+            fondo = #f7f9fa :)
+            texto = #2c3e50 :)
+            titulos = #1a252f :)
+        }
+
+        tipografia {
+            titulos = sans_serif :)
+            cuerpo = sans_serif :)
+        }
+
+        layout {
+            estructura = grid_cuatro :)
+            botones = redondeado :)
+            alineacion = centro :)
+        }
+    }
+
+    categoria "hombres" {
+        nombre = "Hombre" :)
+        descripcion = "Moda urbana para hombre" :)
+        seo_titulo = "Ropa para hombre | Urban Outfit Street" :)
+        seo_tags = ["hombre", "urbano", "moda"] :)
+    }
+
+    categoria "mujeres" {
+        nombre = "Mujer" :)
+        descripcion = "Ropa y accesorios para mujer" :)
+        seo_titulo = "Ropa para mujer | Urban Outfit Street" :)
+        seo_tags = ["mujer", "moda", "street"] :)
+    }
+
+    categoria "calzado" {
+        nombre = "Calzado" :)
+        descripcion = "Zapatillas y botas urbanas" :)
+        seo_titulo = "Calzado urbano | Urban Outfit Street" :)
+        seo_tags = ["zapatillas", "botas", "sneakers"] :)
+    }
+
+    categoria "accesorios" {
+        nombre = "Accesorios" :)
+        descripcion = "Gorras, mochilas, relojes y más" :)
+        seo_titulo = "Accesorios streetwear | Urban Outfit Street" :)
+        seo_tags = ["gorras", "mochilas", "accesorios"] :)
+    }
+
+    categoria "streetwear" {
+        nombre = "Streetwear" :)
+        descripcion = "Prendas icónicas del estilo urbano" :)
+        seo_titulo = "Streetwear | Urban Outfit Street" :)
+        seo_tags = ["hoodies", "sudaderas", "urbano"] :)
+    }
+
+    categoria "deportes" {
+        nombre = "Deportivo" :)
+        descripcion = "Ropa técnica para entrenamiento" :)
+        seo_titulo = "Ropa deportiva | Urban Outfit Street" :)
+        seo_tags = ["gym", "running", "deporte"] :)
+    }
+
+    categoria "formal" {
+        nombre = "Formal" :)
+        descripcion = "Camisas, blazers y pantalones formales" :)
+        seo_titulo = "Ropa formal | Urban Outfit Street" :)
+        seo_tags = ["traje", "oficina", "camisa"] :)
+    }
+
+    categoria "invierno" {
+        nombre = "Invierno" :)
+        descripcion = "Abrigos, parkas y suéteres" :)
+        seo_titulo = "Colección de invierno | Urban Outfit Street" :)
+        seo_tags = ["abrigo", "parka", "frío"] :)
+    }
+
+    categoria "verano" {
+        nombre = "Verano" :)
+        descripcion = "Prendas ligeras y frescas" :)
+        seo_titulo = "Colección de verano | Urban Outfit Street" :)
+        seo_tags = ["shorts", "playeras", "verano"] :)
+    }
+
+    categoria "ofertas" {
+        nombre = "Ofertas" :)
+        descripcion = "Prendas con descuento limitado" :)
+        seo_titulo = "Ofertas especiales | Urban Outfit Street" :)
+        seo_tags = ["descuento", "oferta", "sale"] :)
+    }
+
+    // === Productos Hombre (6) ===
+    producto "camiseta-oversize" {
+        nombre = "Camiseta Oversize Negra" :)
+        descripcion = "Camiseta de algodón 100% corte oversize, ideal para streetwear" :)
+        categoria = hombres :)
+        imagen = "https://via.placeholder.com/300x200/2c3e50/ffffff?text=Camiseta+Oversize" :)
+        precio = 19.99 :)
+        stock = 80 :)
+        seo_titulo = "Camiseta Oversize Negra | Urban Outfit" :)
+        seo_tags = ["camiseta", "oversize", "streetwear"] :)
+    }
+
+    producto "jeans-skinny-hombre" {
+        nombre = "Jeans Skinny Azul" :)
+        descripcion = "Jeans corte skinny con lavado medio y detalles desgastados" :)
+        categoria = hombres :)
+        imagen = "https://via.placeholder.com/300x200/34495e/ffffff?text=Jeans+Hombre" :)
+        precio = 34.90 :)
+        stock = 60 :)
+        seo_titulo = "Jeans Skinny Azul Hombre | Urban Outfit" :)
+        seo_tags = ["jeans", "hombre", "skinny"] :)
+    }
+
+    producto "hoodie-grafitti" {
+        nombre = "Hoodie Grafitti" :)
+        descripcion = "Sudadera con capucha y estampado grafitti en la espalda" :)
+        categoria = hombres :)
+        imagen = "https://via.placeholder.com/300x200/2c3e50/ffffff?text=Hoodie" :)
+        precio = 39.99 :)
+        stock = 50 :)
+        seo_titulo = "Hoodie Grafitti Hombre | Urban Outfit" :)
+        seo_tags = ["hoodie", "sudadera", "urbano"] :)
+    }
+
+    producto "camisa-cuadros" {
+        nombre = "Camisa a Cuadros" :)
+        descripcion = "Camisa manga larga de franela a cuadros rojos y negros" :)
+        categoria = hombres :)
+        imagen = "https://via.placeholder.com/300x200/e74c3c/ffffff?text=Camisa" :)
+        precio = 29.99 :)
+        stock = 45 :)
+        seo_titulo = "Camisa a cuadros | Urban Outfit" :)
+        seo_tags = ["camisa", "franela", "street"] :)
+    }
+
+    producto "chamarra-denim" {
+        nombre = "Chamarra Denim Clásica" :)
+        descripcion = "Chamarra de mezclilla azul con corte recto" :)
+        categoria = hombres :)
+        imagen = "https://via.placeholder.com/300x200/2980b9/ffffff?text=Denim" :)
+        precio = 49.99 :)
+        stock = 40 :)
+        seo_titulo = "Chamarra denim clásica | Urban Outfit" :)
+        seo_tags = ["denim", "chamarra", "hombre"] :)
+    }
+
+    producto "pantalon-jogger" {
+        nombre = "Jogger Cargo Negro" :)
+        descripcion = "Pantalón jogger con bolsillos laterales estilo cargo" :)
+        categoria = hombres :)
+        imagen = "https://via.placeholder.com/300x200/1a252f/ffffff?text=Jogger" :)
+        precio = 32.50 :)
+        stock = 55 :)
+        seo_titulo = "Jogger cargo negro | Urban Outfit" :)
+        seo_tags = ["jogger", "cargo", "streetwear"] :)
+    }
+
+    // === Productos Mujer (6) ===
+    producto "biker-jacket" {
+        nombre = "Biker Jacket de Cuero" :)
+        descripcion = "Chaqueta tipo biker de cuero sintético negro" :)
+        categoria = mujeres :)
+        imagen = "https://via.placeholder.com/300x200/1a252f/ffffff?text=Biker+Jacket" :)
+        precio = 59.99 :)
+        stock = 35 :)
+        seo_titulo = "Biker jacket mujer | Urban Outfit" :)
+        seo_tags = ["chaqueta", "biker", "mujer"] :)
+    }
+
+    producto "vestido-midi" {
+        nombre = "Vestido Midi Floral" :)
+        descripcion = "Vestido midi con estampado floral y tirantes finos" :)
+        categoria = mujeres :)
+        imagen = "https://via.placeholder.com/300x200/e67e22/ffffff?text=Vestido" :)
+        precio = 44.90 :)
+        stock = 40 :)
+        seo_titulo = "Vestido midi floral | Urban Outfit" :)
+        seo_tags = ["vestido", "floral", "midi"] :)
+    }
+
+    producto "top-crop-blanco" {
+        nombre = "Crop Top Blanco" :)
+        descripcion = "Top corto de algodón blanco, básico para combinar" :)
+        categoria = mujeres :)
+        imagen = "https://via.placeholder.com/300x200/f7f9fa/2c3e50?text=Crop+Top" :)
+        precio = 15.99 :)
+        stock = 70 :)
+        seo_titulo = "Crop top blanco mujer | Urban Outfit" :)
+        seo_tags = ["crop top", "básico", "mujer"] :)
+    }
+
+    producto "jeans-mom-fit" {
+        nombre = "Jeans Mom Fit" :)
+        descripcion = "Jeans tiro alto mom fit con lavado claro" :)
+        categoria = mujeres :)
+        imagen = "https://via.placeholder.com/300x200/95a5a6/ffffff?text=Jeans+Mom" :)
+        precio = 36.99 :)
+        stock = 50 :)
+        seo_titulo = "Jeans mom fit mujer | Urban Outfit" :)
+        seo_tags = ["jeans", "mom fit", "mujer"] :)
+    }
+
+    producto "falda-tableada" {
+        nombre = "Falda Tableada Negra" :)
+        descripcion = "Falda midi tableada en tela ligera" :)
+        categoria = mujeres :)
+        imagen = "https://via.placeholder.com/300x200/2c3e50/ffffff?text=Falda" :)
+        precio = 29.50 :)
+        stock = 45 :)
+        seo_titulo = "Falda tableada negra | Urban Outfit" :)
+        seo_tags = ["falda", "midi", "mujer"] :)
+    }
+
+    producto "blusa-satinada" {
+        nombre = "Blusa Satinada Champagne" :)
+        descripcion = "Blusa manga larga satinada, ideal para looks formales" :)
+        categoria = mujeres :)
+        imagen = "https://via.placeholder.com/300x200/f4f6f7/2c3e50?text=Blusa" :)
+        precio = 34.99 :)
+        stock = 30 :)
+        seo_titulo = "Blusa satinada champagne | Urban Outfit" :)
+        seo_tags = ["blusa", "satín", "formal"] :)
+    }
+
+    // === Calzado (5) ===
+    producto "sneakers-blancas" {
+        nombre = "Sneakers Blancas Classics" :)
+        descripcion = "Zapatillas blancas minimalistas de suela gruesa" :)
+        categoria = calzado :)
+        imagen = "https://via.placeholder.com/300x200/f7f9fa/2c3e50?text=Sneakers" :)
+        precio = 49.90 :)
+        stock = 90 :)
+        seo_titulo = "Sneakers blancas clásicas | Urban Outfit" :)
+        seo_tags = ["sneakers", "blancas", "calzado"] :)
+    }
+
+    producto "botas-combate" {
+        nombre = "Botas de Combate" :)
+        descripcion = "Botas negras tipo combate con suela track" :)
+        categoria = calzado :)
+        imagen = "https://via.placeholder.com/300x200/1a252f/ffffff?text=Botas" :)
+        precio = 69.99 :)
+        stock = 40 :)
+        seo_titulo = "Botas combate | Urban Outfit" :)
+        seo_tags = ["botas", "combate", "suela track"] :)
+    }
+
+    producto "sandalias-verano" {
+        nombre = "Sandalias Verano" :)
+        descripcion = "Sandalias planas con tiras cruzadas" :)
+        categoria = calzado :)
+        imagen = "https://via.placeholder.com/300x200/f39c12/ffffff?text=Sandalias" :)
+        precio = 24.99 :)
+        stock = 70 :)
+        seo_titulo = "Sandalias de verano | Urban Outfit" :)
+        seo_tags = ["sandalias", "verano", "calzado"] :)
+    }
+
+    producto "tenis-running" {
+        nombre = "Tenis Running Pro" :)
+        descripcion = "Tenis ligeros con amortiguación para correr" :)
+        categoria = calzado :)
+        imagen = "https://via.placeholder.com/300x200/27ae60/ffffff?text=Running" :)
+        precio = 59.90 :)
+        stock = 55 :)
+        seo_titulo = "Tenis running pro | Urban Outfit" :)
+        seo_tags = ["tenis", "running", "deporte"] :)
+    }
+
+    producto "botin-tacon" {
+        nombre = "Botín de Tacón" :)
+        descripcion = "Botín de tacón medio en color arena" :)
+        categoria = calzado :)
+        imagen = "https://via.placeholder.com/300x200/d35400/ffffff?text=Botin" :)
+        precio = 54.99 :)
+        stock = 35 :)
+        seo_titulo = "Botín de tacón mujer | Urban Outfit" :)
+        seo_tags = ["botín", "tacón", "mujer"] :)
+    }
+
+    // === Accesorios (4) ===
+    producto "gorra-logo" {
+        nombre = "Gorra Logo Bordado" :)
+        descripcion = "Gorra ajustable con logo bordado al frente" :)
+        categoria = accesorios :)
+        imagen = "https://via.placeholder.com/300x200/2c3e50/ffffff?text=Gorra" :)
+        precio = 14.99 :)
+        stock = 100 :)
+        seo_titulo = "Gorra logo bordado | Urban Outfit" :)
+        seo_tags = ["gorra", "logo", "accesorio"] :)
+    }
+
+    producto "mochila-urbana" {
+        nombre = "Mochila Urbana" :)
+        descripcion = "Mochila mediana con bolsillos frontales y compartimento para laptop" :)
+        categoria = accesorios :)
+        imagen = "https://via.placeholder.com/300x200/1a252f/ffffff?text=Mochila" :)
+        precio = 39.90 :)
+        stock = 60 :)
+        seo_titulo = "Mochila urbana | Urban Outfit" :)
+        seo_tags = ["mochila", "urbano", "accesorios"] :)
+    }
+
+    producto "reloj-metalico" {
+        nombre = "Reloj Metálico Minimal" :)
+        descripcion = "Reloj metálico minimalista en color plata" :)
+        categoria = accesorios :)
+        imagen = "https://via.placeholder.com/300x200/95a5a6/ffffff?text=Reloj" :)
+        precio = 69.50 :)
+        stock = 25 :)
+        seo_titulo = "Reloj metálico minimal | Urban Outfit" :)
+        seo_tags = ["reloj", "metal", "minimal"] :)
+    }
+
+    producto "bolso-crossbody" {
+        nombre = "Bolso Crossbody" :)
+        descripcion = "Bolso pequeño tipo bandolera en piel sintética" :)
+        categoria = accesorios :)
+        imagen = "https://via.placeholder.com/300x200/e67e22/ffffff?text=Bolso" :)
+        precio = 29.99 :)
+        stock = 45 :)
+        seo_titulo = "Bolso crossbody | Urban Outfit" :)
+        seo_tags = ["bolso", "bandolera", "accesorio"] :)
+    }
+
+    // === Streetwear / Deportes / Invierno / Verano / Ofertas (varios) ===
+    producto "hoodie-street" {
+        nombre = "Hoodie Street Logo" :)
+        descripcion = "Hoodie unisex con logo grande frontal" :)
+        categoria = streetwear :)
+        imagen = "https://via.placeholder.com/300x200/2c3e50/ffffff?text=Street" :)
+        precio = 42.00 :)
+        stock = 60 :)
+        seo_titulo = "Hoodie street logo | Urban Outfit" :)
+        seo_tags = ["hoodie", "streetwear", "logo"] :)
+    }
+
+    producto "pantalon-chandal" {
+        nombre = "Pantalón Chándal" :)
+        descripcion = "Pantalón deportivo con franjas laterales" :)
+        categoria = deportes :)
+        imagen = "https://via.placeholder.com/300x200/27ae60/ffffff?text=Chandal" :)
+        precio = 29.90 :)
+        stock = 50 :)
+        seo_titulo = "Pantalón chándal | Urban Outfit" :)
+        seo_tags = ["chandal", "deporte", "pantalón"] :)
+    }
+
+    producto "parka-invierno" {
+        nombre = "Parka Acolchada Invierno" :)
+        descripcion = "Parka larga con capucha y relleno térmico" :)
+        categoria = invierno :)
+        imagen = "https://via.placeholder.com/300x200/1a252f/ffffff?text=Parka" :)
+        precio = 89.99 :)
+        stock = 30 :)
+        seo_titulo = "Parka acolchada invierno | Urban Outfit" :)
+        seo_tags = ["parka", "invierno", "abrigo"] :)
+    }
+
+    producto "shorts-denim" {
+        nombre = "Shorts Denim Desgastados" :)
+        descripcion = "Shorts de mezclilla con ruedo deshilachado" :)
+        categoria = verano :)
+        imagen = "https://via.placeholder.com/300x200/3498db/ffffff?text=Shorts" :)
+        precio = 24.50 :)
+        stock = 65 :)
+        seo_titulo = "Shorts denim verano | Urban Outfit" :)
+        seo_tags = ["shorts", "denim", "verano"] :)
+    }
+
+    producto "playera-grafica" {
+        nombre = "Playera Gráfica Vintage" :)
+        descripcion = "Playera de algodón con gráfico vintage delantero" :)
+        categoria = streetwear :)
+        imagen = "https://via.placeholder.com/300x200/e74c3c/ffffff?text=Playera" :)
+        precio = 21.99 :)
+        stock = 70 :)
+        seo_titulo = "Playera gráfica vintage | Urban Outfit" :)
+        seo_tags = ["playera", "gráfico", "vintage"] :)
+    }
+
+    producto "set-oferta" {
+        nombre = "Set Camiseta + Gorra (Oferta)" :)
+        descripcion = "Pack de camiseta básica y gorra con descuento" :)
+        categoria = ofertas :)
+        imagen = "https://via.placeholder.com/300x200/f39c12/ffffff?text=Set+Oferta" :)
+        precio = 29.99 :)
+        stock = 80 :)
+        seo_titulo = "Set camiseta y gorra en oferta | Urban Outfit" :)
+        seo_tags = ["oferta", "set", "descuento"] :)
+    }
+
+    producto "abrigo-oferta" {
+        nombre = "Abrigo Lana (Sale)" :)
+        descripcion = "Abrigo de lana en liquidación de temporada" :)
+        categoria = ofertas :)
+        imagen = "https://via.placeholder.com/300x200/1a252f/ffffff?text=Abrigo+Sale" :)
+        precio = 69.90 :)
+        stock = 20 :)
+        seo_titulo = "Abrigo lana en oferta | Urban Outfit" :)
+        seo_tags = ["abrigo", "oferta", "invierno"] :)
+    }
+
+    producto "traje-formal" {
+        nombre = "Traje Formal Slim" :)
+        descripcion = "Saco y pantalón corte slim para oficina o eventos" :)
+        categoria = formal :)
+        imagen = "https://via.placeholder.com/300x200/2c3e50/ffffff?text=Traje" :)
+        precio = 149.99 :)
+        stock = 15 :)
+        seo_titulo = "Traje formal slim | Urban Outfit" :)
+        seo_tags = ["traje", "formal", "oficina"] :)
+    }
+}

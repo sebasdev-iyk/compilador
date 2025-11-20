@@ -1,0 +1,457 @@
+tienda {
+    config {
+        nombre = "FastBurger Express" :)
+        moneda = PEN :)
+        idioma = es :)
+    }
+
+    tema {
+        colores {
+            primario = #e74c3c :)
+            secundario = #f1c40f :)
+            fondo = #fffaf3 :)
+            texto = #2c3e50 :)
+            titulos = #c0392b :)
+        }
+
+        tipografia {
+            titulos = sans_serif :)
+            cuerpo = sans_serif :)
+        }
+
+        layout {
+            estructura = grid_tres :)
+            botones = redondeado :)
+            alineacion = centro :)
+        }
+    }
+
+    categoria "burgers" {
+        nombre = "Hamburguesas" :)
+        descripcion = "Hamburguesas jugosas hechas al momento" :)
+        seo_titulo = "Hamburguesas | FastBurger Express" :)
+        seo_tags = ["hamburguesa", "comida rápida", "burger"] :)
+    }
+
+    categoria "combos" {
+        nombre = "Combos" :)
+        descripcion = "Combos con papas y bebida incluida" :)
+        seo_titulo = "Combos | FastBurger Express" :)
+        seo_tags = ["combo", "papas", "bebida"] :)
+    }
+
+    categoria "promociones" {
+        nombre = "Promociones del día" :)
+        descripcion = "Ofertas limitadas, 2x1 y menús económicos" :)
+        seo_titulo = "Promociones y descuentos | FastBurger Express" :)
+        seo_tags = ["promocion", "descuento", "2x1", "oferta"] :)
+    }
+
+    // === Productos (30) ===
+
+    // Burgers (6)
+    producto "cheeseburger" {
+        nombre = "Cheeseburger Clásica" :)
+        descripcion = "Hamburguesa con queso cheddar, lechuga y tomate fresco" :)
+        categoria = burgers :)
+        imagen = "https://via.placeholder.com/300x200/e74c3c/ffffff?text=Cheeseburger" :)
+        precio = 5.99 :)
+        stock = 100 :)
+        seo_titulo = "Cheeseburger Clásica | FastBurger" :)
+        seo_tags = ["cheeseburger", "queso", "burgers"] :)
+    }
+
+    producto "doble-burger" {
+        nombre = "Doble Burger XL" :)
+        descripcion = "Doble carne a la parrilla con queso, tocino y salsa especial" :)
+        categoria = burgers :)
+        imagen = "https://via.placeholder.com/300x200/c0392b/ffffff?text=Doble+Burger" :)
+        precio = 8.99 :)
+        stock = 60 :)
+        seo_titulo = "Doble Burger XL | FastBurger" :)
+        seo_tags = ["hamburguesa doble", "premium", "parrilla"] :)
+    }
+
+    producto "bbq-burger" {
+        nombre = "BBQ Burger" :)
+        descripcion = "Hamburguesa con salsa barbacoa ahumada y cebolla crispy" :)
+        categoria = burgers :)
+        imagen = "https://via.placeholder.com/300x200/8e44ad/ffffff?text=BBQ+Burger" :)
+        precio = 7.99 :)
+        stock = 70 :)
+        seo_titulo = "BBQ Burger | FastBurger" :)
+        seo_tags = ["bbq", "barbacoa", "crispy"] :)
+    }
+
+    producto "chicken-burger" {
+        nombre = "Chicken Burger" :)
+        descripcion = "Pechuga de pollo empanizada con mayonesa de la casa" :)
+        categoria = burgers :)
+        imagen = "https://via.placeholder.com/300x200/f39c12/ffffff?text=Chicken" :)
+        precio = 6.49 :)
+        stock = 90 :)
+        seo_titulo = "Chicken Burger | FastBurger" :)
+        seo_tags = ["pollo", "crujiente", "burger"] :)
+    }
+
+    producto "spicy-burger" {
+        nombre = "Spicy Burger" :)
+        descripcion = "Hamburguesa picante con jalapeños y salsa chipotle" :)
+        categoria = burgers :)
+        imagen = "https://via.placeholder.com/300x200/e67e22/ffffff?text=Spicy" :)
+        precio = 6.99 :)
+        stock = 80 :)
+        seo_titulo = "Spicy Burger | FastBurger" :)
+        seo_tags = ["picante", "jalapeño", "chipotle"] :)
+    }
+
+    producto "burguer-sin-gluten" {
+        nombre = "Burger sin Gluten" :)
+        descripcion = "Hamburguesa con pan sin gluten y carne 100% res" :)
+        categoria = burgers :)
+        imagen = "https://via.placeholder.com/300x200/95a5a6/ffffff?text=Sin+Gluten" :)
+        precio = 7.49 :)
+        stock = 40 :)
+        seo_titulo = "Hamburguesa sin gluten | FastBurger" :)
+        seo_tags = ["sin gluten", "especial", "burger"] :)
+    }
+
+    // Combos (5)
+    producto "combo-clasico" {
+        nombre = "Combo Clásico" :)
+        descripcion = "Cheeseburger, papas medianas y bebida" :)
+        categoria = combos :)
+        imagen = "https://via.placeholder.com/300x200/2ecc71/ffffff?text=Combo+Clásico" :)
+        precio = 9.99 :)
+        stock = 120 :)
+        seo_titulo = "Combo Clásico | FastBurger" :)
+        seo_tags = ["combo", "papas", "refresco"] :)
+    }
+
+    producto "combo-familiar" {
+        nombre = "Combo Familiar 4x" :)
+        descripcion = "4 hamburguesas clásicas, 2 papas grandes y 4 bebidas" :)
+        categoria = combos :)
+        imagen = "https://via.placeholder.com/300x200/f1c40f/ffffff?text=Familiar" :)
+        precio = 24.99 :)
+        stock = 50 :)
+        seo_titulo = "Combo Familiar | FastBurger" :)
+        seo_tags = ["familia", "ahorro", "combo"] :)
+    }
+
+    producto "combo-duo" {
+        nombre = "Combo Duo Pareja" :)
+        descripcion = "2 burgers a elección, 2 papas y 2 bebidas" :)
+        categoria = combos :)
+        imagen = "https://via.placeholder.com/300x200/9b59b6/ffffff?text=Duo" :)
+        precio = 17.99 :)
+        stock = 60 :)
+        seo_titulo = "Combo duo pareja | FastBurger" :)
+        seo_tags = ["pareja", "2x", "combo"] :)
+    }
+
+    producto "combo-office" {
+        nombre = "Combo Oficina" :)
+        descripcion = "3 hamburguesas sencillas y 3 bebidas para compartir" :)
+        categoria = combos :)
+        imagen = "https://via.placeholder.com/300x200/34495e/ffffff?text=Office" :)
+        precio = 21.99 :)
+        stock = 45 :)
+        seo_titulo = "Combo oficina | FastBurger" :)
+        seo_tags = ["oficina", "compartir", "almuerzo"] :)
+    }
+
+    producto "combo-noche" {
+        nombre = "Combo Noche de Película" :)
+        descripcion = "2 burgers, 2 papas grandes, 2 bebidas y 1 postre para compartir" :)
+        categoria = combos :)
+        imagen = "https://via.placeholder.com/300x200/1abc9c/ffffff?text=Noche" :)
+        precio = 26.99 :)
+        stock = 35 :)
+        seo_titulo = "Combo noche de película | FastBurger" :)
+        seo_tags = ["película", "noche", "combo grande"] :)
+    }
+
+    // Desayunos (3)
+    producto "desayuno-clasico" {
+        nombre = "Desayuno Clásico" :)
+        descripcion = "Huevos revueltos, tocino, pan tostado y café" :)
+        categoria = desayunos :)
+        imagen = "https://via.placeholder.com/300x200/f5b041/ffffff?text=Desayuno" :)
+        precio = 6.99 :)
+        stock = 50 :)
+        seo_titulo = "Desayuno clásico | FastBurger" :)
+        seo_tags = ["desayuno", "huevo", "café"] :)
+    }
+
+    producto "desayuno-burger" {
+        nombre = "Breakfast Burger" :)
+        descripcion = "Hamburguesa de desayuno con huevo, queso y tocino" :)
+        categoria = desayunos :)
+        imagen = "https://via.placeholder.com/300x200/d68910/ffffff?text=Breakfast" :)
+        precio = 7.49 :)
+        stock = 40 :)
+        seo_titulo = "Breakfast burger | FastBurger" :)
+        seo_tags = ["desayuno", "burger", "mañana"] :)
+    }
+
+    producto "desayuno-fit" {
+        nombre = "Desayuno Fit" :)
+        descripcion = "Clara de huevo, pan integral y ensalada de frutas" :)
+        categoria = desayunos :)
+        imagen = "https://via.placeholder.com/300x200/27ae60/ffffff?text=Fit" :)
+        precio = 7.99 :)
+        stock = 30 :)
+        seo_titulo = "Desayuno fit | FastBurger" :)
+        seo_tags = ["saludable", "fit", "light"] :)
+    }
+
+    // Bebidas (4)
+    producto "refresco-grande" {
+        nombre = "Refresco Grande" :)
+        descripcion = "Refresco a elección con refill ilimitado en sala" :)
+        categoria = bebidas :)
+        imagen = "https://via.placeholder.com/300x200/3498db/ffffff?text=Refresco" :)
+        precio = 2.49 :)
+        stock = 200 :)
+        seo_titulo = "Refresco grande | FastBurger" :)
+        seo_tags = ["refresco", "gaseosa", "bebida"] :)
+    }
+
+    producto "milkshake-vainilla" {
+        nombre = "Milkshake Vainilla" :)
+        descripcion = "Batido cremoso de vainilla con crema batida" :)
+        categoria = bebidas :)
+        imagen = "https://via.placeholder.com/300x200/f8c471/ffffff?text=Shake" :)
+        precio = 3.99 :)
+        stock = 80 :)
+        seo_titulo = "Milkshake de vainilla | FastBurger" :)
+        seo_tags = ["milkshake", "vainilla", "postre"] :)
+    }
+
+    producto "milkshake-oreo" {
+        nombre = "Milkshake Oreo" :)
+        descripcion = "Batido con galletas Oreo trituradas y topping extra" :)
+        categoria = bebidas :)
+        imagen = "https://via.placeholder.com/300x200/af7ac5/ffffff?text=Oreo" :)
+        precio = 4.49 :)
+        stock = 70 :)
+        seo_titulo = "Milkshake Oreo | FastBurger" :)
+        seo_tags = ["oreo", "galleta", "batido"] :)
+    }
+
+    producto "cafe-latte" {
+        nombre = "Café Latte" :)
+        descripcion = "Espresso con leche vaporizada y espuma suave" :)
+        categoria = bebidas :)
+        imagen = "https://via.placeholder.com/300x200/6e2c00/ffffff?text=Latte" :)
+        precio = 2.99 :)
+        stock = 90 :)
+        seo_titulo = "Café latte | FastBurger" :)
+        seo_tags = ["café", "latte", "caliente"] :)
+    }
+
+    // Postres (3)
+    producto "helado-sundae" {
+        nombre = "Helado Sundae" :)
+        descripcion = "Helado de vainilla con salsa de chocolate o caramelo" :)
+        categoria = postres :)
+        imagen = "https://via.placeholder.com/300x200/f5cba7/ffffff?text=Sundae" :)
+        precio = 2.99 :)
+        stock = 60 :)
+        seo_titulo = "Helado sundae | FastBurger" :)
+        seo_tags = ["helado", "sundae", "postre"] :)
+    }
+
+    producto "brownie-chocolate" {
+        nombre = "Brownie de Chocolate" :)
+        descripcion = "Brownie tibio de chocolate con nueces" :)
+        categoria = postres :)
+        imagen = "https://via.placeholder.com/300x200/784212/ffffff?text=Brownie" :)
+        precio = 3.49 :)
+        stock = 50 :)
+        seo_titulo = "Brownie de chocolate | FastBurger" :)
+        seo_tags = ["brownie", "chocolate", "postre"] :)
+    }
+
+    producto "tarta-manzana" {
+        nombre = "Tarta de Manzana" :)
+        descripcion = "Porción de tarta de manzana con canela" :)
+        categoria = postres :)
+        imagen = "https://via.placeholder.com/300x200/d35400/ffffff?text=Tarta" :)
+        precio = 3.29 :)
+        stock = 40 :)
+        seo_titulo = "Tarta de manzana | FastBurger" :)
+        seo_tags = ["tarta", "manzana", "postre"] :)
+    }
+
+    // Menú infantil (3)
+    producto "kids-burger" {
+        nombre = "Kids Burger" :)
+        descripcion = "Mini hamburguesa, papas pequeñas, jugo y juguete sorpresa" :)
+        categoria = kids :)
+        imagen = "https://via.placeholder.com/300x200/3498db/ffffff?text=Kids+Burger" :)
+        precio = 4.99 :)
+        stock = 80 :)
+        seo_titulo = "Kids burger | FastBurger" :)
+        seo_tags = ["kids", "juguete", "menú infantil"] :)
+    }
+
+    producto "kids-nuggets" {
+        nombre = "Kids Nuggets" :)
+        descripcion = "6 nuggets de pollo, papas pequeñas y bebida" :)
+        categoria = kids :)
+        imagen = "https://via.placeholder.com/300x200/f7dc6f/ffffff?text=Nuggets" :)
+        precio = 4.79 :)
+        stock = 70 :)
+        seo_titulo = "Kids nuggets | FastBurger" :)
+        seo_tags = ["nuggets", "niños", "combo"] :)
+    }
+
+    producto "kids-hotdog" {
+        nombre = "Kids Hot Dog" :)
+        descripcion = "Mini hot dog, papas y jugo natural" :)
+        categoria = kids :)
+        imagen = "https://via.placeholder.com/300x200/e74c3c/ffffff?text=Hot+Dog" :)
+        precio = 4.59 :)
+        stock = 65 :)
+        seo_titulo = "Kids hot dog | FastBurger" :)
+        seo_tags = ["hot dog", "niños", "menú"] :)
+    }
+
+    // Veganas (3)
+    producto "burger-veggie" {
+        nombre = "Veggie Burger" :)
+        descripcion = "Hamburguesa de garbanzos y vegetales con pan integral" :)
+        categoria = veganas :)
+        imagen = "https://via.placeholder.com/300x200/27ae60/ffffff?text=Veggie" :)
+        precio = 7.49 :)
+        stock = 40 :)
+        seo_titulo = "Veggie burger | FastBurger" :)
+        seo_tags = ["vegano", "garbanzo", "integral"] :)
+    }
+
+    producto "bowl-quinoa" {
+        nombre = "Bowl de Quinoa" :)
+        descripcion = "Quinoa, vegetales salteados y salsa de tahini" :)
+        categoria = veganas :)
+        imagen = "https://via.placeholder.com/300x200/16a085/ffffff?text=Quinoa" :)
+        precio = 8.49 :)
+        stock = 35 :)
+        seo_titulo = "Bowl de quinoa vegano | FastBurger" :)
+        seo_tags = ["quinoa", "bowl", "vegano"] :)
+    }
+
+    producto "wrap-falafel" {
+        nombre = "Wrap de Falafel" :)
+        descripcion = "Tortilla de trigo con falafel, hummus y vegetales" :)
+        categoria = veganas :)
+        imagen = "https://via.placeholder.com/300x200/1abc9c/ffffff?text=Falafel" :)
+        precio = 7.99 :)
+        stock = 30 :)
+        seo_titulo = "Wrap de falafel vegano | FastBurger" :)
+        seo_tags = ["falafel", "wrap", "vegano"] :)
+    }
+
+    // Ensaladas (3)
+    producto "ensalada-cesar" {
+        nombre = "Ensalada César" :)
+        descripcion = "Lechuga romana, pollo a la plancha, crutones y aderezo césar" :)
+        categoria = ensaladas :)
+        imagen = "https://via.placeholder.com/300x200/2ecc71/ffffff?text=Cesar" :)
+        precio = 7.49 :)
+        stock = 40 :)
+        seo_titulo = "Ensalada césar | FastBurger" :)
+        seo_tags = ["ensalada", "cesar", "pollo"] :)
+    }
+
+    producto "ensalada-mediterranea" {
+        nombre = "Ensalada Mediterránea" :)
+        descripcion = "Mezcla de verdes, aceitunas, queso feta y tomates cherry" :)
+        categoria = ensaladas :)
+        imagen = "https://via.placeholder.com/300x200/1e8449/ffffff?text=Medit" :)
+        precio = 7.99 :)
+        stock = 35 :)
+        seo_titulo = "Ensalada mediterránea | FastBurger" :)
+        seo_tags = ["ensalada", "mediterranea", "feta"] :)
+    }
+
+    producto "bowl-proteico" {
+        nombre = "Bowl Proteico" :)
+        descripcion = "Arroz integral, pollo a la plancha, frijoles y maíz" :)
+        categoria = ensaladas :)
+        imagen = "https://via.placeholder.com/300x200/27ae60/ffffff?text=Proteico" :)
+        precio = 8.49 :)
+        stock = 30 :)
+        seo_titulo = "Bowl proteico | FastBurger" :)
+        seo_tags = ["bowl", "proteína", "integral"] :)
+    }
+
+    // Snacks (3)
+    producto "papas-clasicas" {
+        nombre = "Papas Fritas Clásicas" :)
+        descripcion = "Papas fritas crujientes con sal marina" :)
+        categoria = snacks :)
+        imagen = "https://via.placeholder.com/300x200/f4d03f/ffffff?text=Papas" :)
+        precio = 2.99 :)
+        stock = 150 :)
+        seo_titulo = "Papas fritas clásicas | FastBurger" :)
+        seo_tags = ["papas", "clásicas", "acompañamiento"] :)
+    }
+
+    producto "papas-gajo" {
+        nombre = "Papas Gajo" :)
+        descripcion = "Papas corte gajo sazonadas con especias" :)
+        categoria = snacks :)
+        imagen = "https://via.placeholder.com/300x200/d4ac0d/ffffff?text=Gajo" :)
+        precio = 3.29 :)
+        stock = 120 :)
+        seo_titulo = "Papas gajo | FastBurger" :)
+        seo_tags = ["papas", "gajo", "especias"] :)
+    }
+
+    producto "nuggets-pollo" {
+        nombre = "Nuggets de Pollo (10 unidades)" :)
+        descripcion = "Nuggets de pollo crujientes con 2 salsas a elección" :)
+        categoria = snacks :)
+        imagen = "https://via.placeholder.com/300x200/f8c471/ffffff?text=Nuggets" :)
+        precio = 4.99 :)
+        stock = 100 :)
+        seo_titulo = "Nuggets de pollo | FastBurger" :)
+        seo_tags = ["nuggets", "snack", "pollo"] :)
+    }
+
+    // Promociones (3)
+    producto "promo-2x1-lunes" {
+        nombre = "Lunes 2x1 Cheeseburger" :)
+        descripcion = "Todos los lunes, 2 cheeseburgers al precio de 1" :)
+        categoria = promociones :)
+        imagen = "https://via.placeholder.com/300x200/e74c3c/ffffff?text=2x1+Lunes" :)
+        precio = 5.99 :)
+        stock = 999 :)
+        seo_titulo = "Promo lunes 2x1 cheeseburger | FastBurger" :)
+        seo_tags = ["lunes", "2x1", "promo"] :)
+    }
+
+    producto "promo-happy-hour" {
+        nombre = "Happy Hour Bebidas" :)
+        descripcion = "De 17:00 a 19:00, todas las bebidas al 50%" :)
+        categoria = promociones :)
+        imagen = "https://via.placeholder.com/300x200/2980b9/ffffff?text=Happy+Hour" :)
+        precio = 0.50 :)
+        stock = 999 :)
+        seo_titulo = "Happy hour de bebidas | FastBurger" :)
+        seo_tags = ["happy hour", "descuento", "bebidas"] :)
+    }
+
+    producto "promo-family-weekend" {
+        nombre = "Family Weekend" :)
+        descripcion = "Fin de semana: combo familiar con postre gratis" :)
+        categoria = promociones :)
+        imagen = "https://via.placeholder.com/300x200/9b59b6/ffffff?text=Weekend" :)
+        precio = 27.99 :)
+        stock = 80 :)
+        seo_titulo = "Promo family weekend | FastBurger" :)
+        seo_tags = ["fin de semana", "familia", "promo"] :)
+    }
+}

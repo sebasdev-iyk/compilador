@@ -1,0 +1,5 @@
+Servidor iniciado en http://localhost:8030
+Editor en http://localhost:8030/
+Tienda en http://localhost:8030/store
+Abre tu navegador y visita http://localhost:8030
+Error al iniciar servidor: listen tcp :8030: bind: address already in use

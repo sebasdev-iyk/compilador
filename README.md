@@ -1,219 +1,79 @@
-# 🚀 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 
+# Compilador de Tiendas Online
 
-![Status](https://img.shields.io/badge/Estado-En%20Desarrollo-orange)
-![Version](https://img.shields.io/badge/Versión-1.0.0-blue)
-![Licencia](https://img.shields.io/badge/Licencia-MIT-green)
+## Descripción del Proyecto
 
-Un proyecto increíble que revolucionará la forma en que interactúas con la tecnología.
+Este proyecto es un compilador de tiendas online que permite definir la estructura, productos y configuración de una tienda mediante un lenguaje específico de dominio (DSL). El sistema convierte este código en una tienda web funcional con interfaz visual, permitiendo a los usuarios crear tiendas personalizadas de manera sencilla y programática.
 
-```mermaid
-graph LR
-A[Frontend] --> B[Backend]
-B --> C[Base de Datos]
-C --> B
-B --> A
-```
+## Arquitectura del Proyecto
 
-## ✨ Características Destacadas
+El proyecto sigue una arquitectura modular dividida en varios componentes:
 
-- 🔥 **Ultra rápido**: Optimizado para máximo rendimiento
-- 🎨 **Interfaz moderna**: Diseño elegante y intuitivo
-- 🔒 **Seguridad avanzada**: Protección de datos de nivel enterprise
-- 📱 **Responsive**: Funciona en cualquier dispositivo
+### Directorios Principales
 
-## 🛠️ Stack Tecnológico
+- `main.go`: Punto de entrada del servidor web que gestiona las rutas HTTP y coordina los diferentes componentes del sistema.
+- `internal/`: Contiene tipos de datos compartidos entre paquetes del sistema.
+  - `types/`: Define estructuras de datos comunes como `Tienda`, `Producto`, `Config`, etc.
+- `pkg/`: Contiene los paquetes principales del compilador:
+  - `generator/`: Responsable de generar el HTML final de la tienda a partir de los datos estructurados.
+  - `lexer/`: Analizador léxico que convierte el código fuente en tokens.
+  - `parser/`: Analizador sintáctico que interpreta los tokens y construye la estructura de datos de la tienda.
+  - `store/`: Gestiona el almacenamiento y recuperación de los datos de la tienda de manera segura en entornos concurrentes.
+- `static/`: Contiene los recursos estáticos del editor web:
+  - `script.js`: Lógica del cliente para la compilación en tiempo real y persistencia local.
+  - `style.css`: Estilos CSS para el editor web.
+- `templates/`: Contiene las plantillas HTML del servidor:
+  - `index.html`: Interfaz del editor web donde los usuarios escriben el código de la tienda.
+- `tienda.html`: Plantilla de ejemplo que demuestra la generación de una tienda básica.
 
-| Capa | Tecnologías |
-|------|-------------|
-| Frontend | React, TypeScript, TailwindCSS, Vite |
-| Backend | Node.js, Express, GraphQL |
-| Base de datos | MongoDB, Redis |
-| DevOps | Docker, GitHub Actions, AWS |
+### Componentes del Sistema
 
-## 📊 Métricas del Proyecto
+1. **Servidor Web (`main.go`)**:
+   - Inicia un servidor HTTP en el puerto 8030 (anteriormente puerto 8080)
+   - Proporciona rutas para:
+     - `/`: Editor web para escribir código DSL
+     - `/compile`: Endpoint para compilar y previsualizar la tienda
+     - `/store`: Vista pública de la tienda generada
+     - `/cart`: Página de carrito de compras
+   - Sirve archivos estáticos desde el directorio `static/`
 
-```mermaid
-pie
-title Distribución de código
-"TypeScript" : 45
-"CSS" : 25
-"Python" : 20
-"Otros" : 10
-```
+2. **Lexer (`pkg/lexer`)**:
+   - Analiza el código fuente y lo convierte en tokens
+   - Reconoce palabras clave del lenguaje como `tienda`, `config`, `producto`, `categoria`, etc.
+   - Detecta valores como cadenas, números, colores hexadecimales y identificadores
 
-## 🚀 Instalación Rápida
+3. **Parser (`pkg/parser`)**:
+   - Toma los tokens del lexer y construye una representación estructurada de la tienda
+   - Valida la sintaxis del código DSL
+   - Genera una estructura de datos que representa la tienda completa
 
-```bash
-# Clona el repositorio
-git clone https://github.com/tu-usuario/tu-proyecto.git
+4. **Generator (`pkg/generator`)**:
+   - Convierte la estructura de datos de la tienda en HTML/CSS funcional
+   - Utiliza plantillas HTML para generar la interfaz de usuario
+   - Aplica configuraciones de tema como colores, tipografía y layout
+   - Arquitectura modularizada en los siguientes módulos:
+     - `generator.go`: Lógica principal del generador y funcionalidad de generación HTML
+     - `templates.go`: Plantillas HTML y estructura de plantillas
+     - `styles.go`: Funcionalidad de estilos CSS
+     - `scripts.go`: Funcionalidad de JavaScript
+     - `helpers.go`: Funciones auxiliares para la generación
 
-# Entra en el directorio
-cd tu-proyecto
+5. **Store (`pkg/store`)**:
+   - Gestiona el estado de la tienda de manera thread-safe
+   - Proporciona métodos para almacenar y recuperar los datos de la tienda
+   - Mantiene una instancia global de la tienda actual
 
-# Instala dependencias
-npm install
+6. **Interfaz Web (`static/`, `templates/`)**:
+   - Editor con persistencia local usando `localStorage`
+   - Previsualización en tiempo real de la tienda generada
+   - Interfaz basada en IBM Carbon Design System
 
-# Configura variables de entorno
-cp .env.example .env
+## Funcionalidades
 
-# Inicia el proyecto
-npm run dev
-```
-
-## 🎯 Uso Básico
-
-```javascript
-import { Proyecto } from 'tu-proyecto';
-
-// Inicialización
-const instancia = new Proyecto({
-  modo: 'avanzado',
-  plugins: ['stats', 'analytics']
-});
-
-// Uso
-instancia.ejecutar()
-  .then(resultado => {
-    console.log('Éxito:', resultado);
-  })
-  .catch(error => {
-    console.error('Error:', error);
-  });
-```
-
-## 📁 Estructura del Proyecto
-
-```
-src/
-├── components/          # Componentes React
-├── hooks/              # Custom hooks
-├── utils/              # Utilidades
-├── styles/             # Estilos globales
-├── types/              # Definiciones TypeScript
-└── assets/             # Recursos estáticos
-```
-
-## 🔧 Comandos Disponibles
-
-| Comando | Descripción |
-|---------|-------------|
-| `npm run dev` | Inicia servidor de desarrollo |
-| `npm run build` | Compila para producción |
-| `npm run test` | Ejecuta tests |
-| `npm run lint` | Análisis de código |
-| `npm run deploy` | Despliegue en producción |
-
-## 🤝 Guía de Contribución
-
-1. Haz fork del proyecto
-2. Crea una rama: `git checkout -b feature/nueva-funcionalidad`
-3. Realiza tus cambios y commitea: `git commit -m 'Añadir funcionalidad'`
-4. Push a la rama: `git push origin feature/nueva-funcionalidad`
-5. Abre un Pull Request
-
-## 🧪 Suite de Tests
-
-```bash
-# Ejecutar tests unitarios
-npm test:unit
-
-# Ejecutar tests de integración
-npm test:integration
-
-# Ejecutar tests e2e
-npm test:e2e
-
-# Generar coverage report
-npm run test:coverage
-```
-
-## 📈 Estadísticas de Código
-
-```mermaid
-graph TD
-    A[Lines of Code] --> B[Total: 15,432];
-    A --> C[TypeScript: 8,245];
-    A --> D[CSS: 4,321];
-    A --> E[Tests: 2,866];
-```
-
-## 🐛 Reportar Issues
-
-Si encuentras un error, por favor crea un issue con:
-
-1. Descripción detallada del problema
-2. Pasos para reproducirlo
-3. Comportamiento esperado vs actual
-4. Capturas de pantalla (si aplica)
-5. Entorno (SO, navegador, versión)
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
-
-## 🏆 Contributors
-
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-| [<img src="https://github.com/user1.png" width="50px;"/><br /><sub><b>Nombre 1</b></sub>](https://github.com/user1) | [<img src="https://github.com/user2.png" width="50px;"/><br /><sub><b>Nombre 2</b></sub>](https://github.com/user2) | [<img src="https://github.com/user3.png" width="50px;"/><br /><sub><b>Nombre 3</b></sub>](https://github.com/user3) |
-| :---: | :---: | :---: |
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-
-## ⭐ Historial de Versiones
-
-* **1.0.0**
-  * Lanzamiento inicial
-  * Funcionalidades base implementadas
-* **0.5.0-beta**
-  * Primera versión beta
-  * Características experimentales
-
-## 🔮 Roadmap
-
-- [ ] Soporte para plugins de terceros
-- [ ] Versión mobile nativa
-- [ ] Internacionalización (i18n)
-- [ ] Modo offline
-- [ ] API pública
-
-## 📞 Soporte
-
-Si necesitas ayuda, puedes:
-
-1. Revisar la [documentación completa](https://docs.tu-proyecto.com)
-2. Buscar en [issues anteriores](https://github.com/tu-usuario/tu-proyecto/issues)
-3. Crear un [nuevo issue](https://github.com/tu-usuario/tu-proyecto/issues/new)
-4. Contactarnos en [soporte@tu-proyecto.com](mailto:soporte@tu-proyecto.com)
-
-## 🎨 Personalización
-
-Puedes personalizar el proyecto mediante variables de entorno:
-
-```env
-APP_MODO=desarrollo
-API_URL=https://api.tu-proyecto.com
-ANALYTICS_ID=UA-XXXXX-X
-```
-
----
-
-<div align="center">
-
-**¿Te gusta el proyecto? ¡Dale una estrella! ⭐**
-
-[![Star History Chart](https://api.star-history.com/svg?repos=tu-usuario/tu-proyecto&type=Date)](https://star-history.com/#tu-usuario/tu-proyecto&Date)
-
-</div>
-
----
-
-> **Nota**: Este README se genera automáticamente. Para cambios sustanciales, edita el archivo `README_template.md`
-
-<!-- MARKDOWN LINKS -->
-[contributors]: https://github.com/tu-usuario/tu-proyecto/graphs/contributors
-[license]: https://github.com/tu-usuario/tu-proyecto/blob/main/LICENSE
-[issues]: https://github.com/tu-usuario/tu-proyecto/issues
-[pull-requests]: https://github.com/tu-usuario/tu-proyecto/pulls
+- Definición de tiendas mediante un lenguaje específico de dominio
+- Configuración de productos, categorías y temas visuales
+- Previsualización en tiempo real de la tienda generada
+- Compilación de código DSL a HTML/CSS funcional
+- Servidor web integrado para edición y visualización
+- Página de carrito de compras con productos de ejemplo
+- Sistema de autenticación con opciones para iniciar sesión o registrarse
+- Navegación fluida entre páginas (inicio, tienda, carrito)

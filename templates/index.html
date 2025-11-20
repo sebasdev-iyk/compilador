@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compilador de Tiendas Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Panel lateral de imágenes (tipo menú Overleaf a la izquierda) */
+        .assets-panel {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 320px;
+            height: calc(100vh - 80px);
+            background: radial-gradient(circle at top left, #020617 0, #020617 50%, #020617 100%);
+            border-right: 1px solid rgba(51, 65, 85, 0.8);
+            box-shadow: 4px 0 18px rgba(15, 23, 42, 0.8);
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);
+            transition: transform 0.25s ease-out;
+            z-index: 40;
+        }
+
+        .assets-panel.open {
+            transform: translateX(0);
+        }
+
+        .assets-header {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgba(55, 65, 81, 0.9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to right, #020617, #0b1120);
+        }
+
+        .assets-header h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #e5e7eb;
+        }
+
+        .assets-body {
+            padding: 0.75rem 1rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            height: 100%;
+            color: #e5e7eb;
+        }
+
+        .assets-upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.75rem;
+        }
+
+        .assets-upload-form input[type="file"] {
+            font-size: 0.8rem;
+        }
+
+        .btn-small {
+            background-color: #111827;
+            color: #fff;
+            border: none;
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .assets-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .asset-item {
+            border: 1px solid rgba(75, 85, 99, 0.9);
+            border-radius: 0.5rem;
+            padding: 0.4rem 0.5rem;
+            display: grid;
+            grid-template-columns: 52px 1fr;
+            gap: 0.4rem;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .asset-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.35rem;
+            object-fit: cover;
+            background-color: #0f172a;
+        }
+
+        .asset-name {
+            font-size: 0.8rem;
+            color: #e5e7eb;
+        }
+
+        .asset-path {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            word-break: break-all;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: radial-gradient(circle at top left, #020617 0, #020617 40%, #020617 100%);
+            min-height: 100vh;
+            overflow-y: auto;
+            color: #e5e7eb;
+        }
+
+        .header {
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.85));
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.45);
+        }
+
+        .header h1 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #e5e7eb;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .app-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 0.75rem;
+            object-fit: cover;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.45);
+        }
+
+        .btn-main {
+            background: linear-gradient(to right, #0ea5e9, #6366f1);
+            color: white;
+            border: none;
+            padding: 0.45rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: transform 0.12s ease-out, box-shadow 0.15s ease-out, filter 0.15s ease-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-1px) scale(1.01);
+            filter: brightness(1.05);
+            box-shadow: 0 16px 35px rgba(56, 189, 248, 0.45);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to right, #22c55e, #16a34a);
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.35);
+        }
+
+        .btn-success {
+            background: linear-gradient(to right, #f97316, #f59e0b);
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35);
+        }
+
+        .btn-neutral {
+            background: linear-gradient(to right, #6b7280, #4b5563);
+            box-shadow: 0 10px 25px rgba(75, 85, 99, 0.35);
+        }
+
+        .hero {
+            padding: 3.25rem 1.5rem 1.25rem;
+            text-align: center;
+            background: radial-gradient(circle at top, #020617 0, #020617 40%, transparent 100%);
+        }
+
+        .hero h2 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #e5e7eb;
+            letter-spacing: 0.04em;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #9ca3af;
+            max-width: 32rem;
+            margin: 0 auto;
+            line-height: 1.625;
+        }
+
+        .container {
+            display: flex;
+            max-width: 100%;
+            margin: 0;
+            padding: 0 1.5rem 1.5rem;
+            height: calc(100vh - 80px);
+            background: transparent;
+            gap: 1.25rem;
+        }
+
+        .panel {
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 1.1rem;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.16);
+            background: radial-gradient(circle at top, #0b1120 0, #020617 48%, #020617 100%);
+            flex: 0 0 50%;
+            min-width: 260px;
+            position: relative;
+        }
+
+        .split-divider {
+            width: 6px;
+            cursor: col-resize;
+            background: linear-gradient(to bottom, #e5e7eb, #cbd5f5);
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .split-divider::before {
+            content: '';
+            width: 2px;
+            height: 44px;
+            border-radius: 9999px;
+            background: linear-gradient(to bottom, #9ca3af, #4b5563);
+        }
+
+        .panel-header {
+            background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
+            padding: 0.85rem 1.5rem;
+            border-bottom: 1px solid rgba(30, 64, 175, 0.5);
+        }
+
+        .panel-header h2 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #e5e7eb;
+        }
+
+        .panel-content {
+            flex: 1;
+            overflow: hidden;
+            padding: 0;
+            height: calc(100% - 40px);
+            background: radial-gradient(circle at top left, #020617 0, #020617 40%, #020617 100%);
+        }
+
+        .editor-wrapper {
+            display: flex;
+            height: 100%;
+            background-color: #020617;
+        }
+
+        .line-numbers {
+            padding: 0.75rem 0.75rem 0.75rem 0.75rem;
+            background-color: #111827;
+            color: #6b7280;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', 'Droid Sans Mono', monospace;
+            font-size: 0.7rem;
+            text-align: right;
+            user-select: none;
+            border-right: 1px solid #1f2937;
+            min-width: 3rem;
+            overflow: hidden;
+        }
+
+        .line-numbers div {
+            height: 1.5em;
+            line-height: 1.5em;
+        }
+
+        .code-editor {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            border: none;
+            border-radius: 0;
+            padding: 0.75rem 1.25rem 0.75rem 1.25rem;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', 'Droid Sans Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            resize: none;
+            background-color: #020617;
+            color: #e5e7eb;
+            overflow: auto;
+        }
+
+        .placeholder {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            color: #9ca3af;
+            background: radial-gradient(circle at top, #020617 0, #020617 40%, #020617 100%);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+                padding: 0 1rem 1.5rem;
+            }
+
+            .panel {
+                flex: 1 1 auto;
+                min-height: 320px;
+            }
+
+            .hero h2 {
+                font-size: 1.9rem;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 0.75rem;
+                text-align: center;
+            }
+        }
+
+        /* Error Panel Styles */
+        .error-panel {
+            background: radial-gradient(circle at top, #111827 0, #020617 70%, #020617 100%);
+            border-top: 1px solid #fbbf24;
+            border-radius: 0.75rem 0.75rem 0 0;
+            padding: 12px 20px 16px;
+            margin: 0;
+            box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.7);
+            color: #fde68a;
+        }
+
+        .error-panel.hidden {
+            display: none;
+        }
+
+        .error-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .error-header h3 {
+            margin: 0;
+            color: #facc15;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #e5e7eb;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .close-btn:hover {
+            background-color: rgba(249, 250, 251, 0.08);
+        }
+
+        .error-content {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .error-item {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 8px 10px;
+            margin: 4px 0;
+            border-left: 3px solid #f97316;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        .error-type {
+            font-weight: 600;
+            color: #fdba74;
+            text-transform: uppercase;
+            font-size: 11px;
+            margin-bottom: 2px;
+        }
+
+        .error-message {
+            color: #e5e7eb;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .error-line {
+            color: #9ca3af;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button id="assetsBtn" type="button" class="btn-main btn-neutral">
+                🖼️ Imágenes
+            </button>
+            <img src="/static/imgs/storeScript.png" alt="StoreScript" class="app-logo" />
+            <h1>StoreScript</h1>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <label for="examplesSelect" style="font-size: 14px;">Ejemplos:</label>
+            <select id="examplesSelect" style="padding: 6px 8px; border-radius: 4px; border: 1px solid #ccc;">
+                <option value="default">Ejemplo base</option>
+                <option value="fastfood">Comida rápida</option>
+                <option value="clothing">Ropa</option>
+                <option value="tech">Tecnología</option>
+                <option value="supermarket">Supermercado</option>
+            </select>
+
+            <button id="compileBtn" type="button" class="btn-main">
+                ▶️ Compile & Run
+            </button>
+            <button id="viewFullPageBtn" type="button" class="btn-main btn-secondary">
+                🧭 Ver en otra ventana
+            </button>
+            <button id="downloadBtn" type="button" class="btn-main btn-success">
+                📦 Descargar ZIP
+            </button>
+        </div>
+    </header>
+
+
+    <div class="container" id="editorPreviewContainer">
+        <div class="panel" id="editorPanel">
+            <div class="panel-header">
+                <h2>Editor de Código (.str)</h2>
+            </div>
+            <div class="panel-content">
+                <div class="editor-wrapper">
+                    <div class="line-numbers" id="lineNumbers"></div>
+                    <div class="backdrop">
+                        <div class="highlights" id="highlights"></div>
+                    </div>
+                    <textarea id="codeEditor" class="code-editor" spellcheck="false" wrap="off">tienda {
+    config {
+        nombre = "Mi Tienda Excelente" :)
+        moneda = USD :)
+        idioma = es :)
+    }
+
+    tema {
+        colores {
+            primario = #3498db :)
+            secundario = #2ecc71 :)
+            fondo = #ecf0f1 :)
+            texto = #2c3e50 :)
+            titulos = #34495e :)
+        }
+
+        tipografia {
+            titulos = sans_serif :)
+            cuerpo = sans_serif :)
+        }
+
+        layout {
+            estructura = grid_tres :)
+            botones = redondeado :)
+            alineacion = centro :)
+        }
+    }
+
+    categoria "electronicos" {
+        nombre = "Electrónicos" :)
+        descripcion = "Productos electrónicos de última generación" :)
+        seo_titulo = "Electrónicos | Mi Tienda" :)
+        seo_tags = ["electrónicos", "tecnología", "gadgets"] :)
+    }
+
+    categoria "ropa" {
+        nombre = "Ropa" :)
+        descripcion = "Ropa moderna y elegante" :)
+        seo_titulo = "Ropa | Mi Tienda" :)
+        seo_tags = ["ropa", "moda", "vestimenta"] :)
+    }
+
+    producto "smartphone" {
+        nombre = "Smartphone XYZ" :)
+        descripcion = "Teléfono inteligente con cámara de 48MP" :)
+        categoria = electronicos :)
+        imagen = "https://via.placeholder.com/300x200/3498db/ffffff?text=Smartphone" :)
+        precio = 299.99 :)
+        stock = 50 :)
+        seo_titulo = "Smartphone XYZ | Mi Tienda" :)
+        seo_tags = ["smartphone", "teléfono", "tecnología"] :)
+    }
+
+    producto "laptop" {
+        nombre = "Laptop ABC" :)
+        descripcion = "Laptop potente para trabajo y gaming" :)
+        categoria = electronicos :)
+        imagen = "https://via.placeholder.com/300x200/2ecc71/ffffff?text=Laptop" :)
+        precio = 899.99 :)
+        stock = 25 :)
+        seo_titulo = "Laptop ABC | Mi Tienda" :)
+        seo_tags = ["laptop", "computadora", "gaming"] :)
+    }
+
+    producto "camiseta" {
+        nombre = "Camiseta Premium" :)
+        descripcion = "Camiseta de algodón 100% premium" :)
+        categoria = ropa :)
+        imagen = "https://via.placeholder.com/300x200/e74c3c/ffffff?text=Camiseta" :)
+        precio = 29.99 :)
+        stock = 100 :)
+        seo_titulo = "Camiseta Premium | Mi Tienda" :)
+        seo_tags = ["camiseta", "ropa", "algodón"] :)
+    }
+}</textarea>
+                </div>
+            </div>
+        </div>
+
+        <div id="splitDivider" class="split-divider"></div>
+
+        <div class="panel" id="previewPanel">
+            <div class="panel-header">
+                <h2>Vista Previa de la Tienda</h2>
+            </div>
+            <div class="panel-content" id="previewContent">
+                <div class="placeholder">
+                    <p>La tienda generada aparecerá aquí después de compilar.</p>
+                    <p>¡Presiona "Compile & Run" para ver el resultado!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel lateral de Imágenes -->
+    <div id="assetsPanel" class="assets-panel">
+        <div class="assets-header">
+            <h3>Imágenes</h3>
+            <button id="closeAssetsBtn" class="close-btn">✕</button>
+        </div>
+        <div class="assets-body">
+            <div class="assets-upload-form">
+                <small>Sube imágenes para usarlas en tus productos.</small>
+                <input type="file" id="assetFileInput" accept="image/*">
+                <button id="uploadAssetBtn" class="btn-small" type="button">Subir imagen</button>
+            </div>
+            <div style="font-size: 0.75rem; color: #6b7280;">Haz clic en "Copiar" para insertar la ruta en el código.</div>
+            <div id="assetsList" class="assets-list"></div>
+        </div>
+    </div>
+
+    <!-- Panel de Errores (Bottom) -->
+    <div id="errorPanel" class="error-panel hidden">
+        <div class="error-header">
+            <h3>⚠️ Errores de Compilación</h3>
+            <button id="closeErrorBtn" class="close-btn">✕</button>
+        </div>
+        <div id="errorContent" class="error-content"></div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,493 @@
+package main
+
+import (
+	"compiladordeep/regresar/internal/types"
+	"compiladordeep/regresar/pkg/generator"
+	"compiladordeep/regresar/pkg/parser"
+	"compiladordeep/regresar/pkg/store"
+	"compiladordeep/regresar/pkg/database"  // Añadir esta importación
+	"encoding/json"
+	"fmt"
+	"html/template"
+	"net/http"
+	"os"
+)
+
+// Nuevas estructuras para el servidor web
+type WebResponse struct {
+	HTML  string `json:"html"`
+	Error string `json:"error"`
+}
+
+type LoginRequest struct {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
+type RegisterRequest struct {
+	Name     string `json:"name"`
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
+type APIResponse struct {
+	Success bool        `json:"success"`
+	Message string      `json:"message"`
+	Data    interface{} `json:"data,omitempty"`
+}
+
+type UserResponse struct {
+	ID   int    `json:"id"`
+	Name string `json:"name"`
+	Email string `json:"email"`
+}
+
+type CartAddRequest struct {
+	ProductoID int `json:"producto_id"`
+	Cantidad   int `json:"cantidad"`
+}
+
+type CartUpdateRequest struct {
+	ProductoID int `json:"producto_id"`
+	Cantidad   int `json:"cantidad"`
+}
+
+type CartRemoveRequest struct {
+	ProductoID int `json:"producto_id"`
+}
+
+func main() {
+	// Inicializar base de datos
+	if err := database.InitDB(); err != nil {
+		fmt.Printf("Error al inicializar base de datos: %v\n", err)
+		return
+	}
+	defer database.CloseDB()
+
+	// Crear directorios necesarios
+	os.MkdirAll("static", 0755)
+	os.MkdirAll("templates", 0755)
+
+	// Configurar servidor web para puerto 8030
+	http.HandleFunc("/", homeHandler)
+	http.HandleFunc("/compile", compileHandler)
+	http.HandleFunc("/store", storeHandler)
+	http.HandleFunc("/cart", cartHandler)
+
+	// Nuevos endpoints de autenticación
+	http.HandleFunc("/api/login", loginHandler)
+	http.HandleFunc("/api/register", registerHandler)
+	http.HandleFunc("/api/logout", logoutHandler)
+	http.HandleFunc("/api/me", meHandler)
+
+	// Nuevos endpoints de carrito
+	http.HandleFunc("/api/cart/add", cartAddHandler)
+	http.HandleFunc("/api/cart/update", cartUpdateHandler)
+	http.HandleFunc("/api/cart/remove", cartRemoveHandler)
+	http.HandleFunc("/api/cart", cartGetHandler)
+
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+
+	fmt.Println("Servidor iniciado en http://localhost:8030")
+	fmt.Println("Editor en http://localhost:8030/")
+	fmt.Println("Tienda en http://localhost:8030/store")
+	fmt.Println("Abre tu navegador y visita http://localhost:8030")
+
+	err := http.ListenAndServe(":8030", nil)
+	if err != nil {
+		fmt.Printf("Error al iniciar servidor: %v\n", err)
+	}
+}
+
+func loginHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != "POST" {
+		http.Error(w, "Método no permitido", http.StatusMethodNotAllowed)
+		return
+	}
+
+	var req LoginRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respondWithError(w, "Datos inválidos", http.StatusBadRequest)
+		return
+	}
+
+	user, err := database.AuthenticateUser(req.Email, req.Password)
+	if err != nil {
+		respondWithError(w, "Credenciales inválidas", http.StatusUnauthorized)
+		return
+	}
+
+	// Crear sesión
+	sessionID, err := database.CreateSession(user.ID)
+	if err != nil {
+		respondWithError(w, "Error al crear sesión", http.StatusInternalServerError)
+		return
+	}
+
+	// Establecer cookie de sesión
+	http.SetCookie(w, &http.Cookie{
+		Name:     "session_id",
+		Value:    sessionID,
+		Path:     "/",
+		MaxAge:   86400, // 24 horas
+		HttpOnly: true,
+		Secure:   false, // Cambiar a true en producción con HTTPS
+	})
+
+	respondWithSuccess(w, UserResponse{
+		ID:   user.ID,
+		Name: user.Nombre,
+		Email: user.Email,
+	}, "Inicio de sesión exitoso")
+}
+
+func respondWithError(w http.ResponseWriter, message string, statusCode int) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(statusCode)
+	json.NewEncoder(w).Encode(APIResponse{
+		Success: false,
+		Message: message,
+	})
+}
+
+func respondWithSuccess(w http.ResponseWriter, data interface{}, message string) {
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(APIResponse{
+		Success: true,
+		Message: message,
+		Data:    data,
+	})
+}
+
+func registerHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != "POST" {
+		http.Error(w, "Método no permitido", http.StatusMethodNotAllowed)
+		return
+	}
+
+	var req RegisterRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respondWithError(w, "Datos inválidos", http.StatusBadRequest)
+		return
+	}
+
+	// Verificar si el email ya existe
+	_, err := database.GetUserByEmail(req.Email)
+	if err == nil {
+		respondWithError(w, "El email ya está registrado", http.StatusBadRequest)
+		return
+	}
+
+	// Crear usuario
+	err = database.CreateUser(req.Name, req.Email, req.Password)
+	if err != nil {
+		respondWithError(w, "Error al crear usuario", http.StatusInternalServerError)
+		return
+	}
+
+	// Autenticar al nuevo usuario
+	user, err := database.AuthenticateUser(req.Email, req.Password)
+	if err != nil {
+		respondWithError(w, "Error de autenticación", http.StatusInternalServerError)
+		return
+	}
+
+	// Crear sesión
+	sessionID, err := database.CreateSession(user.ID)
+	if err != nil {
+		respondWithError(w, "Error al crear sesión", http.StatusInternalServerError)
+		return
+	}
+
+	// Establecer cookie de sesión
+	http.SetCookie(w, &http.Cookie{
+		Name:     "session_id",
+		Value:    sessionID,
+		Path:     "/",
+		MaxAge:   86400, // 24 horas
+		HttpOnly: true,
+		Secure:   false, // Cambiar a true en producción con HTTPS
+	})
+
+	respondWithSuccess(w, UserResponse{
+		ID:   user.ID,
+		Name: user.Nombre,
+		Email: user.Email,
+	}, "Registro exitoso")
+}
+
+func logoutHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != "POST" {
+		http.Error(w, "Método no permitido", http.StatusMethodNotAllowed)
+		return
+	}
+
+	// Obtener cookie de sesión
+	cookie, err := r.Cookie("session_id")
+	if err == nil {
+		// Eliminar la sesión de la base de datos
+		database.DeleteSession(cookie.Value)
+	}
+
+	// Eliminar cookie de sesión
+	http.SetCookie(w, &http.Cookie{
+		Name:     "session_id",
+		Value:    "",
+		Path:     "/",
+		MaxAge:   -1,
+		HttpOnly: true,
+		Secure:   false,
+	})
+
+	respondWithSuccess(w, nil, "Cierre de sesión exitoso")
+}
+
+func meHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != "GET" {
+		http.Error(w, "Método no permitido", http.StatusMethodNotAllowed)
+		return
+	}
+
+	// Obtener cookie de sesión
+	cookie, err := r.Cookie("session_id")
+	if err != nil {
+		respondWithError(w, "No autenticado", http.StatusUnauthorized)
+		return
+	}
+
+	// Validar sesión
+	userID, err := database.ValidateSession(cookie.Value)
+	if err != nil {
+		http.SetCookie(w, &http.Cookie{
+			Name:     "session_id",
+			Value:    "",
+			Path:     "/",
+			MaxAge:   -1,
+			HttpOnly: true,
+			Secure:   false,
+		})
+		respondWithError(w, "Sesión inválida o expirada", http.StatusUnauthorized)
+		return
+	}
+
+	// Obtener datos del usuario
+	user, err := database.GetUserByID(userID)
+	if err != nil {
+		respondWithError(w, "Usuario no encontrado", http.StatusNotFound)
+		return
+	}
+
+	respondWithSuccess(w, UserResponse{
+		ID:   user.ID,
+		Name: user.Nombre,
+		Email: user.Email,
+	}, "Datos de usuario obtenidos")
+}
+
+func homeHandler(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		http.NotFound(w, r)
+		return
+	}
+
+	tmpl, err := template.ParseFiles("templates/index.html")
+	if err != nil {
+		http.Error(w, "Error al cargar la plantilla: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	tmpl.Execute(w, nil)
+}
+
+func compileHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != "POST" {
+		http.Error(w, "Método no permitido", http.StatusMethodNotAllowed)
+		return
+	}
+
+	code := r.FormValue("code")
+	if code == "" {
+		http.Error(w, "No se proporcionó código", http.StatusBadRequest)
+		return
+	}
+
+	// Usar el parser existente
+	p := parser.NewParser(code) // Directamente usar el código proporcionado
+
+	// Ejecutar análisis léxico
+	if !p.Lexer.AnalisisLexico() {
+		http.Error(w, "Error en análisis léxico", http.StatusBadRequest)
+		return
+	}
+
+	// Ejecutar análisis sintáctico
+	if !p.AnalisisSintactico() {
+		http.Error(w, "Error en análisis sintáctico", http.StatusBadRequest)
+		return
+	}
+
+	// Procesar datos
+	p.Parse()
+
+	tiendaData := p.GetTienda()
+
+	// Almacenar los datos en el StoreManager (thread-safe)
+	store.SetTienda(tiendaData)
+
+	// Generar HTML en un buffer en lugar de archivo
+	htmlStr, err := generator.GenerateHTML(tiendaData)
+	if err != nil {
+		http.Error(w, "Error al generar HTML: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	// Devolver el HTML generado
+	w.Header().Set("Content-Type", "text/html")
+	w.Write([]byte(htmlStr))
+}
+
+// Handler for the shopping cart page
+func cartHandler(w http.ResponseWriter, r *http.Request) {
+	// Obtener la tienda actual
+	tiendaData, storeExiste := store.GetTienda()
+
+	var tiendaFinal types.Tienda
+	if storeExiste {
+		// Si hay una tienda compilada, usarla
+		tiendaFinal = tiendaData
+	} else {
+		// Si no hay tienda compilada, usar datos de ejemplo
+		tiendaFinal = types.Tienda{
+			Config: types.Config{
+				Nombre:  "Tienda de Ejemplo",
+				Moneda:  "USD",
+				Idioma:  "es",
+			},
+			Tema: types.Tema{
+				Colores: types.Colores{
+					Primario:   "#3498db",
+					Secundario: "#2ecc71",
+					Fondo:      "#ecf0f1",
+					Texto:      "#2c3e50",
+					Titulos:    "#34495e",
+				},
+				Tipografia: types.Tipografia{
+					Titulos: "sans_serif",
+					Cuerpo:  "sans_serif",
+				},
+				Layout: types.Layout{
+					Estructura: "grid_tres",
+					Botones:    "redondeado",
+					Alineacion: "centro",
+				},
+			},
+			Categorias: make(map[string]types.Categoria),
+			Productos:  make(map[string]types.Producto),
+		}
+
+		// Agregar ejemplo de categoría y producto
+		tiendaFinal.Categorias["electronicos"] = types.Categoria{
+			ID:          "electronicos",
+			Nombre:      "Electrónicos",
+			Descripcion: "Productos electrónicos de última generación",
+			SeoTitulo:   "Electrónicos | Tienda de Ejemplo",
+			SeoTags:     []string{"electrónicos", "tecnología", "gadgets"},
+		}
+
+		tiendaFinal.Productos["smartphone"] = types.Producto{
+			ID:          "smartphone",
+			Nombre:      "Smartphone XYZ",
+			Descripcion: "Teléfono inteligente con cámara de 48MP",
+			Categoria:   "electronicos",
+			Imagen:      "https://via.placeholder.com/300x200/3498db/ffffff?text=Smartphone",
+			Precio:      299.99,
+			Stock:       50,
+			SeoTitulo:   "Smartphone XYZ | Tienda de Ejemplo",
+			SeoTags:     []string{"smartphone", "teléfono", "tecnología"},
+		}
+	}
+
+	// Generar HTML para el carrito
+	htmlStr, err := generator.GenerateCartHTML(tiendaFinal)
+	if err != nil {
+		http.Error(w, "Error al generar HTML del carrito: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	// Devolver el HTML generado
+	w.Header().Set("Content-Type", "text/html")
+	w.Write([]byte(htmlStr))
+}
+
+// Handler para mostrar la tienda compilada actual
+func storeHandler(w http.ResponseWriter, r *http.Request) {
+	// Usar la tienda compilada si existe (thread-safe access)
+	tiendaData, storeExiste := store.GetTienda()
+
+	var tiendaFinal types.Tienda
+	if storeExiste {
+		// Si ya hay una tienda compilada, usarla
+		tiendaFinal = tiendaData
+	} else {
+		// Si no hay tienda compilada, usar datos de ejemplo
+		tiendaFinal = types.Tienda{
+			Config: types.Config{
+				Nombre:  "Tienda de Ejemplo",
+				Moneda:  "USD",
+				Idioma:  "es",
+			},
+			Tema: types.Tema{
+				Colores: types.Colores{
+					Primario:   "#3498db",
+					Secundario: "#2ecc71",
+					Fondo:      "#ecf0f1",
+					Texto:      "#2c3e50",
+					Titulos:    "#34495e",
+				},
+				Tipografia: types.Tipografia{
+					Titulos: "sans_serif",
+					Cuerpo:  "sans_serif",
+				},
+				Layout: types.Layout{
+					Estructura: "grid_tres",
+					Botones:    "redondeado",
+					Alineacion: "centro",
+				},
+			},
+			Categorias: make(map[string]types.Categoria),
+			Productos:  make(map[string]types.Producto),
+		}
+
+		// Agregar ejemplo de categoría y producto
+		tiendaFinal.Categorias["electronicos"] = types.Categoria{
+			ID:          "electronicos",
+			Nombre:      "Electrónicos",
+			Descripcion: "Productos electrónicos de última generación",
+			SeoTitulo:   "Electrónicos | Tienda de Ejemplo",
+			SeoTags:     []string{"electrónicos", "tecnología", "gadgets"},
+		}
+
+		tiendaFinal.Productos["smartphone"] = types.Producto{
+			ID:          "smartphone",
+			Nombre:      "Smartphone XYZ",
+			Descripcion: "Teléfono inteligente con cámara de 48MP",
+			Categoria:   "electronicos",
+			Imagen:      "https://via.placeholder.com/300x200/3498db/ffffff?text=Smartphone",
+			Precio:      299.99,
+			Stock:       50,
+			SeoTitulo:   "Smartphone XYZ | Tienda de Ejemplo",
+			SeoTags:     []string{"smartphone", "teléfono", "tecnología"},
+		}
+	}
+
+	// Generar HTML para la tienda
+	htmlStr, err := generator.GenerateHTML(tiendaFinal)
+	if err != nil {
+		http.Error(w, "Error al generar HTML: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	// Devolver el HTML generado
+	w.Header().Set("Content-Type", "text/html")
+	w.Write([]byte(htmlStr))
+}

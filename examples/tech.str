@@ -1,0 +1,406 @@
+tienda {
+    config {
+        nombre = "TechNova Store" :)
+        moneda = PEN :)
+        idioma = es :)
+    }
+
+    tema {
+        colores {
+            primario = #2980b9 :)
+            secundario = #8e44ad :)
+            fondo = #f4f6f7 :)
+            texto = #2c3e50 :)
+            titulos = #1b4f72 :)
+        }
+
+        tipografia {
+            titulos = sans_serif :)
+            cuerpo = sans_serif :)
+        }
+
+        layout {
+            estructura = grid_tres :)
+            botones = cuadrado :)
+            alineacion = centro :)
+        }
+    }
+
+    categoria "smartphones" {
+        nombre = "Smartphones" :)
+        descripcion = "Últimos modelos de teléfonos inteligentes" :)
+        seo_titulo = "Smartphones | TechNova" :)
+        seo_tags = ["smartphone", "teléfono", "móvil"] :)
+    }
+
+    categoria "laptops" {
+        nombre = "Laptops" :)
+        descripcion = "Portátiles para trabajo y gaming" :)
+        seo_titulo = "Laptops | TechNova" :)
+        seo_tags = ["laptop", "notebook", "computadora"] :)
+    }
+
+    categoria "tablets" {
+        nombre = "Tablets" :)
+        descripcion = "Tablets para ocio, estudio y trabajo" :)
+        seo_titulo = "Tablets | TechNova" :)
+        seo_tags = ["tablet", "pantalla táctil", "movilidad"] :)
+    }
+
+    categoria "gaming" {
+        nombre = "Gaming" :)
+        descripcion = "Consolas, periféricos y accesorios gamer" :)
+        seo_titulo = "Zona Gaming | TechNova" :)
+        seo_tags = ["gaming", "consolas", "periféricos"] :)
+    }
+
+    categoria "audio" {
+        nombre = "Audio" :)
+        descripcion = "Auriculares, parlantes y barras de sonido" :)
+        seo_titulo = "Audio y sonido | TechNova" :)
+        seo_tags = ["audio", "parlantes", "auriculares"] :)
+    }
+
+    categoria "hogar_inteligente" {
+        nombre = "Hogar Inteligente" :)
+        descripcion = "Dispositivos IoT para automatizar tu casa" :)
+        seo_titulo = "Hogar inteligente | TechNova" :)
+        seo_tags = ["smarthome", "iot", "domótica"] :)
+    }
+
+    categoria "accesorios" {
+        nombre = "Accesorios" :)
+        descripcion = "Cables, cargadores, fundas y más" :)
+        seo_titulo = "Accesorios de tecnología | TechNova" :)
+        seo_tags = ["accesorios", "gadgets"] :)
+    }
+
+    categoria "almacenamiento" {
+        nombre = "Almacenamiento" :)
+        descripcion = "Discos externos, SSD y memorias" :)
+        seo_titulo = "Almacenamiento | TechNova" :)
+        seo_tags = ["ssd", "hdd", "memoria"] :)
+    }
+
+    categoria "monitores" {
+        nombre = "Monitores" :)
+        descripcion = "Monitores para oficina y gaming" :)
+        seo_titulo = "Monitores | TechNova" :)
+        seo_tags = ["monitor", "pantalla", "gaming"] :)
+    }
+
+    categoria "ofertas" {
+        nombre = "Ofertas y Bundles" :)
+        descripcion = "Bundles con descuento y productos en promoción" :)
+        seo_titulo = "Ofertas en tecnología | TechNova" :)
+        seo_tags = ["bundle", "descuento", "promo"] :)
+    }
+
+    producto "smartphone-pro" {
+        nombre = "Smartphone Pro X" :)
+        descripcion = "Pantalla OLED 6.5 pulgadas, 256 GB, cámara triple con modo nocturno" :)
+        categoria = smartphones :)
+        imagen = "https://via.placeholder.com/300x200/2980b9/ffffff"  // Imagen Pro X :)
+        precio = 899.99 :)
+        stock = 30 :)
+        seo_titulo = "Smartphone Pro X | TechNova" :)
+        seo_tags = ["smartphone", "alta gama", "tecnología"] :)
+    }
+
+    producto "smartphone-lite" {
+        nombre = "Smartphone Lite 5G" :)
+        descripcion = "Teléfono 5G de gama media con batería de larga duración" :)
+        categoria = smartphones :)
+        imagen = "https://via.placeholder.com/300x200/1abc9c/ffffff?text=Lite+5G" :)
+        precio = 399.99 :)
+        stock = 80 :)
+        seo_titulo = "Smartphone Lite 5G | TechNova" :)
+        seo_tags = ["5G", "gama media", "batería"] :)
+    }
+
+    producto "smartphone-entry" {
+        nombre = "Smartphone Entry" :)
+        descripcion = "Modelo básico con 64 GB para uso diario" :)
+        categoria = smartphones :)
+        imagen = "https://via.placeholder.com/300x200/95a5a6/ffffff?text=Entry" :)
+        precio = 199.99 :)
+        stock = 100 :)
+        seo_titulo = "Smartphone de entrada | TechNova" :)
+        seo_tags = ["económico", "básico", "smartphone"] :)
+    }
+
+    producto "smartphone-camera" {
+        nombre = "Smartphone Camera Max" :)
+        descripcion = "Sensor principal de 108MP y estabilización óptica" :)
+        categoria = smartphones :)
+        imagen = "https://via.placeholder.com/300x200/8e44ad/ffffff?text=Camera" :)
+        precio = 749.99 :)
+        stock = 40 :)
+        seo_titulo = "Smartphone Camera Max | TechNova" :)
+        seo_tags = ["cámara", "108mp", "foto"] :)
+    }
+
+    producto "smartphone-fold" {
+        nombre = "Smartphone Fold" :)
+        descripcion = "Pantalla plegable con multitarea avanzada" :)
+        categoria = smartphones :)
+        imagen = "https://via.placeholder.com/300x200/34495e/ffffff?text=Fold" :)
+        precio = 1499.99 :)
+        stock = 10 :)
+        seo_titulo = "Smartphone plegable | TechNova" :)
+        seo_tags = ["plegable", "fold", "innovación"] :)
+    }
+
+    producto "laptop-ultrabook" {
+        nombre = "Ultrabook Air 14" :)
+        descripcion = "Procesador i7, 16 GB de RAM, SSD de 512 GB, peso ultra ligero" :)
+        categoria = laptops :)
+        imagen = "https://via.placeholder.com/300x200/8e44ad/ffffff?text=Ultrabook" :)
+        precio = 1299.99 :)
+        stock = 15 :)
+        seo_titulo = "Ultrabook Air 14 | TechNova" :)
+        seo_tags = ["laptop", "ultrabook", "productividad"] :)
+    }
+
+    producto "laptop-gamer" {
+        nombre = "Gaming Beast 17" :)
+        descripcion = "Laptop gamer con GPU dedicada y pantalla 144Hz" :)
+        categoria = laptops :)
+        imagen = "https://via.placeholder.com/300x200/9b59b6/ffffff?text=Gaming" :)
+        precio = 1799.99 :)
+        stock = 10 :)
+        seo_titulo = "Laptop gamer 144Hz | TechNova" :)
+        seo_tags = ["gaming", "144hz", "gpu"] :)
+    }
+
+    producto "laptop-office" {
+        nombre = "OfficeBook 15" :)
+        descripcion = "Laptop para oficina con 8 GB de RAM y SSD de 256 GB" :)
+        categoria = laptops :)
+        imagen = "https://via.placeholder.com/300x200/2980b9/ffffff?text=Office" :)
+        precio = 799.99 :)
+        stock = 25 :)
+        seo_titulo = "Laptop OfficeBook | TechNova" :)
+        seo_tags = ["oficina", "trabajo", "laptop"] :)
+    }
+
+    producto "laptop-creator" {
+        nombre = "Creator Studio 16" :)
+        descripcion = "Laptop para creadores con pantalla calibrada y 32 GB de RAM" :)
+        categoria = laptops :)
+        imagen = "https://via.placeholder.com/300x200/1b4f72/ffffff?text=Creator" :)
+        precio = 2199.99 :)
+        stock = 8 :)
+        seo_titulo = "Laptop Creator Studio | TechNova" :)
+        seo_tags = ["creador", "edición", "video"] :)
+    }
+
+    producto "tablet-basic" {
+        nombre = "Tablet Basic 10" :)
+        descripcion = "Tablet de diez pulgadas ideal para contenido multimedia" :)
+        categoria = tablets :)
+        imagen = "https://via.placeholder.com/300x200/3498db/ffffff?text=Tablet" :)
+        precio = 249.99 :)
+        stock = 60 :)
+        seo_titulo = "Tablet Basic 10 | TechNova" :)
+        seo_tags = ["tablet", "básica", "entretenimiento"] :)
+    }
+
+    producto "tablet-pro" {
+        nombre = "Tablet Pro 12" :)
+        descripcion = "Tablet con stylus incluida para dibujo y notas" :)
+        categoria = tablets :)
+        imagen = "https://via.placeholder.com/300x200/8e44ad/ffffff?text=Tablet+Pro" :)
+        precio = 599.99 :)
+        stock = 30 :)
+        seo_titulo = "Tablet Pro 12 | TechNova" :)
+        seo_tags = ["stylus", "dibujo", "tablet"] :)
+    }
+
+    producto "ebook-reader" {
+        nombre = "Lector eBook" :)
+        descripcion = "Pantalla de tinta electrónica de siete pulgadas con luz regulable" :)
+        categoria = tablets :)
+        imagen = "https://via.placeholder.com/300x200/95a5a6/ffffff"  // Imagen eBook :)
+        precio = 149.99 :)
+        stock = 50 :)
+        seo_titulo = "Lector de libros electrónicos | TechNova" :)
+        seo_tags = ["ebook", "lectura", "libros"] :)
+    }
+
+    producto "console-nextgen" {
+        nombre = "Consola NextGen" :)
+        descripcion = "Consola de última generación con SSD ultra rápido" :)
+        categoria = gaming :)
+        imagen = "https://via.placeholder.com/300x200/9b59b6/ffffff?text=Consola" :)
+        precio = 499.99 :)
+        stock = 25 :)
+        seo_titulo = "Consola NextGen | TechNova" :)
+        seo_tags = ["consola", "gaming", "nextgen"] :)
+    }
+
+    producto "controller-pro" {
+        nombre = "Control Pro Inalámbrico" :)
+        descripcion = "Control inalámbrico con gatillos adaptativos" :)
+        categoria = gaming :)
+        imagen = "https://via.placeholder.com/300x200/34495e/ffffff?text=Control" :)
+        precio = 69.99 :)
+        stock = 70 :)
+        seo_titulo = "Control pro gamer | TechNova" :)
+        seo_tags = ["control", "gamepad", "accesorio gaming"] :)
+    }
+
+    producto "mouse-gamer" {
+        nombre = "Mouse Gamer RGB" :)
+        descripcion = "Mouse con sensor de alta precisión y luces RGB" :)
+        categoria = gaming :)
+        imagen = "https://via.placeholder.com/300x200/2ecc71/ffffff?text=Mouse" :)
+        precio = 49.99 :)
+        stock = 90 :)
+        seo_titulo = "Mouse gamer RGB | TechNova" :)
+        seo_tags = ["mouse", "rgb", "gaming"] :)
+    }
+
+    producto "teclado-mecanico" {
+        nombre = "Teclado Mecánico" :)
+        descripcion = "Teclado mecánico con switches rojos y retroiluminación" :)
+        categoria = gaming :)
+        imagen = "https://via.placeholder.com/300x200/1b4f72/ffffff?text=Teclado" :)
+        precio = 89.99 :)
+        stock = 50 :)
+        seo_titulo = "Teclado mecánico gamer | TechNova" :)
+        seo_tags = ["teclado", "mecánico", "gaming"] :)
+    }
+
+    producto "headphones-anc" {
+        nombre = "Auriculares ANC Pro" :)
+        descripcion = "Auriculares inalámbricos con cancelación activa de ruido" :)
+        categoria = audio :)
+        imagen = "https://via.placeholder.com/300x200/2ecc71/ffffff?text=ANC+Pro" :)
+        precio = 199.99 :)
+        stock = 50 :)
+        seo_titulo = "Auriculares ANC Pro | TechNova" :)
+        seo_tags = ["audifonos", "cancelacion de ruido", "bluetooth"] :)
+    }
+
+    producto "soundbar" {
+        nombre = "Barra de Sonido 2.1" :)
+        descripcion = "Barra de sonido con subwoofer inalámbrico" :)
+        categoria = audio :)
+        imagen = "https://via.placeholder.com/300x200/34495e/ffffff?text=Soundbar" :)
+        precio = 249.99 :)
+        stock = 30 :)
+        seo_titulo = "Barra de sonido 2.1 | TechNova" :)
+        seo_tags = ["soundbar", "cine en casa", "audio"] :)
+    }
+
+    producto "speaker-portatil" {
+        nombre = "Parlante Portátil" :)
+        descripcion = "Parlante bluetooth resistente al agua" :)
+        categoria = audio :)
+        imagen = "https://via.placeholder.com/300x200/1abc9c/ffffff?text=Speaker" :)
+        precio = 79.99 :)
+        stock = 70 :)
+        seo_titulo = "Parlante portátil bluetooth | TechNova" :)
+        seo_tags = ["parlante", "portátil", "bluetooth"] :)
+    }
+
+    producto "smart-bulb" {
+        nombre = "Foco Inteligente RGB" :)
+        descripcion = "Foco LED controlable desde app y asistente de voz" :)
+        categoria = hogar_inteligente :)
+        imagen = "https://via.placeholder.com/300x200/f1c40f/ffffff?text=Bulb" :)
+        precio = 19.99 :)
+        stock = 120 :)
+        seo_titulo = "Foco inteligente RGB | TechNova" :)
+        seo_tags = ["foco", "rgb", "smarthome"] :)
+    }
+
+    producto "smart-plug" {
+        nombre = "Enchufe Inteligente" :)
+        descripcion = "Controla el encendido y apagado de tus dispositivos" :)
+        categoria = hogar_inteligente :)
+        imagen = "https://via.placeholder.com/300x200/95a5a6/ffffff?text=Plug" :)
+        precio = 24.99 :)
+        stock = 100 :)
+        seo_titulo = "Enchufe inteligente | TechNova" :)
+        seo_tags = ["enchufe", "smart", "iot"] :)
+    }
+
+    producto "smart-camera" {
+        nombre = "Cámara de Seguridad WiFi" :)
+        descripcion = "Cámara interior con visión nocturna y detección de movimiento" :)
+        categoria = hogar_inteligente :)
+        imagen = "https://via.placeholder.com/300x200/2c3e50/ffffff?text=Camara" :)
+        precio = 59.99 :)
+        stock = 60 :)
+        seo_titulo = "Cámara de seguridad WiFi | TechNova" :)
+        seo_tags = ["cámara", "seguridad", "wifi"] :)
+    }
+
+    producto "ssd-1tb" {
+        nombre = "SSD 1TB NVMe" :)
+        descripcion = "Unidad de estado sólido PCIe 4.0" :)
+        categoria = almacenamiento :)
+        imagen = "https://via.placeholder.com/300x200/34495e/ffffff?text=SSD" :)
+        precio = 129.99 :)
+        stock = 80 :)
+        seo_titulo = "SSD 1TB NVMe | TechNova" :)
+        seo_tags = ["ssd", "nvme", "almacenamiento"] :)
+    }
+
+    producto "hdd-4tb" {
+        nombre = "Disco Duro 4TB" :)
+        descripcion = "Disco duro externo USB 3.0" :)
+        categoria = almacenamiento :)
+        imagen = "https://via.placeholder.com/300x200/7f8c8d/ffffff?text=HDD" :)
+        precio = 109.99 :)
+        stock = 50 :)
+        seo_titulo = "Disco duro externo 4TB | TechNova" :)
+        seo_tags = ["disco duro", "externo", "backup"] :)
+    }
+
+    producto "monitor-24" {
+        nombre = "Monitor 24 pulgadas IPS" :)
+        descripcion = "Monitor IPS de 24 pulgadas Full HD" :)
+        categoria = monitores :)
+        imagen = "https://via.placeholder.com/300x200/2980b9/ffffff"  // Imagen 24 IPS :)
+        precio = 179.99 :)
+        stock = 40 :)
+        seo_titulo = "Monitor 24 IPS | TechNova" :)
+        seo_tags = ["monitor", "24", "ips"] :)
+    }
+
+    producto "monitor-32-gaming" {
+        nombre = "Monitor 32 pulgadas 165Hz" :)
+        descripcion = "Monitor curvo de 32 pulgadas 165Hz para gaming" :)
+        categoria = monitores :)
+        imagen = "https://via.placeholder.com/300x200/9b59b6/ffffff?text=32+165Hz" :)
+        precio = 399.99 :)
+        stock = 20 :)
+        seo_titulo = "Monitor 32 165Hz gaming | TechNova" :)
+        seo_tags = ["monitor", "165hz", "gaming"] :)
+    }
+
+    producto "bundle-homeoffice" {
+        nombre = "Bundle Home Office" :)
+        descripcion = "Laptop básica más monitor de 24 pulgadas, teclado y mouse con 15 por ciento de descuento" :)
+        categoria = ofertas :)
+        imagen = "https://via.placeholder.com/300x200/34495e/ffffff?text=Home+Office" :)
+        precio = 1099.99 :)
+        stock = 25 :)
+        seo_titulo = "Bundle Home Office | TechNova" :)
+        seo_tags = ["bundle", "home office", "descuento"] :)
+    }
+
+    producto "bundle-gamer" {
+        nombre = "Bundle Gamer" :)
+        descripcion = "Laptop gamer + mouse + teclado mecánico con 10% de descuento" :)
+        categoria = ofertas :)
+        imagen = "https://via.placeholder.com/300x200/9b59b6/ffffff?text=Bundle+Gamer" :)
+        precio = 2199.99 :)
+        stock = 15 :)
+        seo_titulo = "Bundle gamer | TechNova" :)
+        seo_tags = ["bundle", "gaming", "oferta"] :)
+    }
+}
