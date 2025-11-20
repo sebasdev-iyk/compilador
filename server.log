@@ -2,4 +2,216 @@ Servidor iniciado en http://localhost:8030
 Editor en http://localhost:8030/
 Tienda en http://localhost:8030/store
 Abre tu navegador y visita http://localhost:8030
-Error al iniciar servidor: listen tcp :8030: bind: address already in use
+
+=== ANALISIS LEXICO ===
+Token: 0, Lexema: 'tienda' (Línea 1)
+Token: 26, Lexema: '{' (Línea 1)
+Token: 1, Lexema: 'config' (Línea 1)
+Token: 26, Lexema: '{' (Línea 2)
+Token: 5, Lexema: 'nombre' (Línea 2)
+Token: 28, Lexema: '=' (Línea 3)
+Token: 34, Lexema: 'Mi Tienda Excelente' (Línea 3)
+Token: 29, Lexema: ':)' (Línea 3)
+Token: 12, Lexema: 'moneda' (Línea 3)
+Token: 28, Lexema: '=' (Línea 4)
+Análisis léxico completado exitosamente. 248 tokens procesados.
+
+=== ANALISIS SINTACTICO ===
+Token 0: tienda
+Token 26: {
+Token 1: config
+Token 26: {
+Token 5: nombre
+Token 28: =
+Token 34: Mi Tienda Excelente
+Token 29: :)
+Token 12: moneda
+Token 28: =
+Analisis sintactico completado exitosamente. Tokens procesados: 248
+
+=== PROCESANDO DATOS DE LA TIENDA ===
+Datos procesados: 2 categorías, 3 productos
+
+=== ANALISIS LEXICO ===
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Token: 36, Lexema: 'storescript' (Línea 1)
+Token: 0, Lexema: 'tienda' (Línea 1)
+Token: 26, Lexema: '{' (Línea 2)
+Token: 1, Lexema: 'config' (Línea 2)
+Token: 26, Lexema: '{' (Línea 3)
+Token: 5, Lexema: 'nombre' (Línea 3)
+Token: 28, Lexema: '=' (Línea 4)
+Token: 34, Lexema: 'Mi Tienda Excelente' (Línea 4)
+Token: 29, Lexema: ':)' (Línea 4)
+Token: 12, Lexema: 'moneda' (Línea 4)
+Error léxico en la línea 99: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 99: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 99: Carácter no reconocido: '`' (0x60)
+
+=== SE ENCONTRARON 6 ERRORES LÉXICOS ===
+1. Error léxico en la línea 1, posición 0: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+2. Error léxico en la línea 1, posición 1: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+3. Error léxico en la línea 1, posición 2: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+4. Error léxico en la línea 98, posición 3124: 'Error léxico en la línea 99: Carácter no reconocido: '`' (0x60)'
+5. Error léxico en la línea 99, posición 3126: 'Error léxico en la línea 99: Carácter no reconocido: '`' (0x60)'
+6. Error léxico en la línea 99, posición 3127: 'Error léxico en la línea 99: Carácter no reconocido: '`' (0x60)'
+
+=== ANALISIS LEXICO ===
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Token: 36, Lexema: 'storescript' (Línea 1)
+Token: 0, Lexema: 'tienda' (Línea 1)
+Token: 26, Lexema: '{' (Línea 2)
+Token: 1, Lexema: 'config' (Línea 2)
+Token: 26, Lexema: '{' (Línea 3)
+Token: 5, Lexema: 'nombre' (Línea 3)
+Token: 28, Lexema: '=' (Línea 4)
+Token: 34, Lexema: 'Mi Tienda Excelente' (Línea 4)
+Token: 29, Lexema: ':)' (Línea 4)
+Token: 12, Lexema: 'moneda' (Línea 4)
+
+=== SE ENCONTRARON 3 ERRORES LÉXICOS ===
+1. Error léxico en la línea 1, posición 0: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+2. Error léxico en la línea 1, posición 1: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+3. Error léxico en la línea 1, posición 2: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+
+=== ANALISIS LEXICO ===
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Token: 36, Lexema: 'storescript' (Línea 1)
+Token: 0, Lexema: 'tienda' (Línea 1)
+Token: 26, Lexema: '{' (Línea 2)
+Token: 1, Lexema: 'config' (Línea 2)
+Token: 26, Lexema: '{' (Línea 3)
+Token: 5, Lexema: 'nombre' (Línea 3)
+Token: 28, Lexema: '=' (Línea 4)
+Token: 34, Lexema: 'Mi Tienda Excelente' (Línea 4)
+Token: 29, Lexema: ':)' (Línea 4)
+Token: 12, Lexema: 'moneda' (Línea 4)
+
+=== SE ENCONTRARON 3 ERRORES LÉXICOS ===
+1. Error léxico en la línea 1, posición 0: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+2. Error léxico en la línea 1, posición 1: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+3. Error léxico en la línea 1, posición 2: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+
+=== ANALISIS LEXICO ===
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Token: 36, Lexema: 'storescript' (Línea 1)
+Token: 0, Lexema: 'tienda' (Línea 1)
+Token: 26, Lexema: '{' (Línea 2)
+Token: 1, Lexema: 'config' (Línea 2)
+Token: 26, Lexema: '{' (Línea 3)
+Token: 5, Lexema: 'nombre' (Línea 3)
+Token: 28, Lexema: '=' (Línea 4)
+Token: 34, Lexema: 'Mi Tienda Excelente' (Línea 4)
+Token: 29, Lexema: ':)' (Línea 4)
+Token: 12, Lexema: 'moneda' (Línea 4)
+
+=== SE ENCONTRARON 3 ERRORES LÉXICOS ===
+1. Error léxico en la línea 1, posición 0: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+2. Error léxico en la línea 1, posición 1: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+3. Error léxico en la línea 1, posición 2: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+
+=== ANALISIS LEXICO ===
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Token: 36, Lexema: 'storescript' (Línea 1)
+Token: 0, Lexema: 'tienda' (Línea 1)
+Token: 26, Lexema: '{' (Línea 2)
+Token: 1, Lexema: 'config' (Línea 2)
+Token: 26, Lexema: '{' (Línea 3)
+Token: 5, Lexema: 'nombre' (Línea 3)
+Token: 28, Lexema: '=' (Línea 4)
+Token: 34, Lexema: 'Mi Tienda Excelente' (Línea 4)
+Token: 29, Lexema: ':)' (Línea 4)
+Token: 12, Lexema: 'moneda' (Línea 4)
+
+=== SE ENCONTRARON 3 ERRORES LÉXICOS ===
+1. Error léxico en la línea 1, posición 0: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+2. Error léxico en la línea 1, posición 1: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+3. Error léxico en la línea 1, posición 2: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+
+=== ANALISIS LEXICO ===
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)
+Token: 36, Lexema: 'storescript' (Línea 1)
+Token: 0, Lexema: 'tienda' (Línea 1)
+Token: 26, Lexema: '{' (Línea 2)
+Token: 1, Lexema: 'config' (Línea 2)
+Token: 26, Lexema: '{' (Línea 3)
+Token: 5, Lexema: 'nombre' (Línea 3)
+Token: 28, Lexema: '=' (Línea 4)
+Token: 34, Lexema: 'Mi Tienda Excelente' (Línea 4)
+Token: 29, Lexema: ':)' (Línea 4)
+Token: 12, Lexema: 'moneda' (Línea 4)
+
+=== SE ENCONTRARON 3 ERRORES LÉXICOS ===
+1. Error léxico en la línea 1, posición 0: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+2. Error léxico en la línea 1, posición 1: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+3. Error léxico en la línea 1, posición 2: 'Error léxico en la línea 1: Carácter no reconocido: '`' (0x60)'
+
+=== ANALISIS LEXICO ===
+Token: 0, Lexema: 'tienda' (Línea 1)
+Token: 26, Lexema: '{' (Línea 1)
+Token: 1, Lexema: 'config' (Línea 1)
+Token: 26, Lexema: '{' (Línea 2)
+Token: 5, Lexema: 'nombre' (Línea 2)
+Token: 28, Lexema: '=' (Línea 3)
+Token: 34, Lexema: 'Mi Tienda Excelente' (Línea 3)
+Token: 29, Lexema: ':)' (Línea 3)
+Token: 12, Lexema: 'moneda' (Línea 3)
+Token: 28, Lexema: '=' (Línea 4)
+Análisis léxico completado exitosamente. 206 tokens procesados.
+
+=== ANALISIS SINTACTICO ===
+Token 0: tienda
+Token 26: {
+Token 1: config
+Token 26: {
+Token 5: nombre
+Token 28: =
+Token 34: Mi Tienda Excelente
+Token 29: :)
+Token 12: moneda
+Token 28: =
+Analisis sintactico completado exitosamente. Tokens procesados: 206
+
+=== PROCESANDO DATOS DE LA TIENDA ===
+Datos procesados: 2 categorías, 2 productos
+
+=== ANALISIS LEXICO ===
+Token: 0, Lexema: 'tienda' (Línea 1)
+Token: 26, Lexema: '{' (Línea 1)
+Token: 1, Lexema: 'config' (Línea 1)
+Token: 26, Lexema: '{' (Línea 2)
+Token: 5, Lexema: 'nombre' (Línea 2)
+Token: 28, Lexema: '=' (Línea 3)
+Token: 34, Lexema: 'Mi Tienda Excelente' (Línea 3)
+Token: 29, Lexema: ':)' (Línea 3)
+Token: 12, Lexema: 'moneda' (Línea 3)
+Token: 28, Lexema: '=' (Línea 4)
+Análisis léxico completado exitosamente. 250 tokens procesados.
+
+=== ANALISIS SINTACTICO ===
+Token 0: tienda
+Token 26: {
+Token 1: config
+Token 26: {
+Token 5: nombre
+Token 28: =
+Token 34: Mi Tienda Excelente
+Token 29: :)
+Token 12: moneda
+Token 28: =
+Analisis sintactico completado exitosamente. Tokens procesados: 250
+
+=== PROCESANDO DATOS DE LA TIENDA ===
+Datos procesados: 2 categorías, 3 productos

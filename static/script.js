@@ -945,3 +945,214 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+// === AI Chat Panel Functionality ===
+const aiChatPanel = document.getElementById('aiChatPanel');
+const aiChatContent = document.getElementById('aiChatContent');
+const aiChatInput = document.getElementById('aiChatInput');
+const aiChatSendBtn = document.getElementById('aiChatSendBtn');
+const closeAIChatBtn = document.getElementById('closeAIChatBtn');
+const aiChatBtnIcon = document.getElementById('aiChatBtnIcon');
+
+// Toggle AI chat panel
+function toggleAIChatPanel(open) {
+    if (!aiChatPanel) return;
+    if (open) {
+        aiChatPanel.classList.add('open');
+    } else {
+        aiChatPanel.classList.remove('open');
+    }
+}
+
+// Add message to chat
+function addMessageToChat(content, isUser = false) {
+    if (!aiChatContent) return;
+
+    const messageDiv = document.createElement('div');
+    messageDiv.className = isUser ? 'user-message' : 'ai-message';
+    messageDiv.textContent = content;
+
+    aiChatContent.appendChild(messageDiv);
+
+    // Scroll to bottom
+    aiChatContent.scrollTop = aiChatContent.scrollHeight;
+}
+
+// Send user message to AI backend
+async function sendMessageToAI(message) {
+    // Show loading state
+    aiChatBtnIcon.textContent = '⏳';
+    aiChatSendBtn.disabled = true;
+
+    try {
+        // Get the current code in the editor
+        const currentCode = codeEditor.value;
+
+        // Send request to our backend AI endpoint
+        const response = await fetch('/api/ai', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                message: message,
+                code: currentCode
+            })
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || `Error de servidor: ${response.status}`);
+        }
+
+        const data = await response.json();
+        return data.data.response;
+    } catch (error) {
+        console.error('Error calling AI backend:', error);
+        return `Lo siento, hubo un error al procesar tu solicitud: ${error.message}`;
+    } finally {
+        // Restore button state
+        aiChatBtnIcon.textContent = '➤';
+        aiChatSendBtn.disabled = false;
+    }
+}
+
+// Send a message to AI specifically requesting code changes
+async function requestCodeChangeToAI(instruction) {
+    // Show loading state
+    aiChatBtnIcon.textContent = '⏳';
+    aiChatSendBtn.disabled = true;
+
+    try {
+        // Get the current code in the editor
+        const currentCode = codeEditor.value;
+
+        // Send request to our backend AI endpoint with specific instruction to modify code
+        const response = await fetch('/api/ai', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                message: `Por favor, modifica el siguiente código según esta instrucción: ${instruction}. Devuelve SOLO el código modificado, sin explicaciones adicionales, y preserva el formato original lo más posible: ${currentCode}`,
+                code: currentCode
+            })
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || `Error de servidor: ${response.status}`);
+        }
+
+        const data = await response.json();
+        return data.data.response;
+    } catch (error) {
+        console.error('Error calling AI backend for code change:', error);
+        return `Lo siento, hubo un error al procesar tu solicitud: ${error.message}`;
+    } finally {
+        // Restore button state
+        aiChatBtnIcon.textContent = '➤';
+        aiChatSendBtn.disabled = false;
+    }
+}
+
+// Handle AI chat message submission
+async function handleAIChatMessage() {
+    const message = aiChatInput.value.trim();
+    if (!message) return;
+
+    // Check if the message is a request to modify the code
+    const isCodeModificationRequest =
+        message.toLowerCase().includes("cambia") ||
+        message.toLowerCase().includes("modifica") ||
+        message.toLowerCase().includes("agrega") ||
+        message.toLowerCase().includes("añade") ||
+        message.toLowerCase().includes("inserta") ||
+        message.toLowerCase().includes("edita") ||
+        message.toLowerCase().includes("actualiza") ||
+        message.toLowerCase().includes("reemplaza");
+
+    if (isCodeModificationRequest) {
+        // It's a code modification request
+        await handleCodeModificationRequest(message);
+    } else {
+        // Regular message, get response and add to chat
+        // Add user message to chat
+        addMessageToChat(message, true);
+
+        // Clear input
+        aiChatInput.value = '';
+
+        // Get and add AI response
+        const aiResponse = await sendMessageToAI(message);
+        addMessageToChat(aiResponse, false);
+    }
+}
+
+// Handle code modification request
+async function handleCodeModificationRequest(instruction) {
+    // Add user instruction to chat
+    addMessageToChat(`Instrucción de modificación: ${instruction}`, true);
+
+    // Clear input
+    aiChatInput.value = '';
+
+    // Show that the code is being modified
+    addMessageToChat("La IA está modificando tu código...", false);
+
+    // Request code change from AI
+    const modifiedCode = await requestCodeChangeToAI(instruction);
+
+    // Update the editor with the modified code
+    if (modifiedCode && !modifiedCode.includes("Lo siento, hubo un error")) {
+        // Update the editor
+        codeEditor.value = modifiedCode;
+        updateLineNumbers();  // Update line numbers after code change
+
+        // Add success message to chat
+        addMessageToChat("✅ Código actualizado por la IA. Revisa los cambios en el editor.", false);
+    } else {
+        // Add error message to chat
+        addMessageToChat(modifiedCode, false);
+    }
+}
+
+// Event listeners for AI chat
+if (aiChatSendBtn) {
+    aiChatSendBtn.addEventListener('click', handleAIChatMessage);
+}
+
+if (aiChatInput) {
+    aiChatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            handleAIChatMessage();
+        }
+    });
+}
+
+if (closeAIChatBtn) {
+    closeAIChatBtn.addEventListener('click', () => toggleAIChatPanel(false));
+}
+
+// Add a button to open AI chat panel
+// We'll add it near the other buttons in the header
+const headerDiv = document.querySelector('.header div:last-child');
+if (headerDiv) {
+    const aiChatBtn = document.createElement('button');
+    aiChatBtn.id = 'aiChatBtn';
+    aiChatBtn.type = 'button';
+    aiChatBtn.className = 'btn-main btn-neutral';
+    aiChatBtn.innerHTML = '🤖 IA';
+    aiChatBtn.title = 'Asistente de IA para editar código';
+
+    aiChatBtn.addEventListener('click', () => toggleAIChatPanel(true));
+
+    // Insert before the compile button
+    const compileBtn = document.getElementById('compileBtn');
+    if (compileBtn && compileBtn.parentNode) {
+        compileBtn.parentNode.insertBefore(aiChatBtn, compileBtn);
+    } else {
+        headerDiv.appendChild(aiChatBtn);
+    }
+}
+

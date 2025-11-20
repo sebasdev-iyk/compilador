@@ -15,6 +15,7 @@ import (
 	"io/ioutil"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"time"
@@ -168,6 +169,9 @@ func main() {
 	// Endpoints para gestión de assets (imágenes)
 	http.HandleFunc("/api/assets", listAssetsHandler)
 	http.HandleFunc("/api/assets/upload", uploadAssetHandler)
+
+	// Endpoint para el asistente de IA
+	http.HandleFunc("/api/ai", aiHandler)
 
 	// Endpoint para descargar ZIP con archivos separados
 	http.HandleFunc("/api/download-zip", downloadZipHandler)
@@ -1566,4 +1570,123 @@ func generateProductCards(tiendaData types.Tienda) string {
 		)
 	}
 	return html
+}
+
+// AIRequest representa la solicitud al asistente de IA
+type AIRequest struct {
+	Message string `json:"message"`
+	Code    string `json:"code"`
+}
+
+// AIResponse representa la respuesta del asistente de IA
+type AIResponse struct {
+	Success bool   `json:"success"`
+	Message string `json:"message"`
+	Error   string `json:"error,omitempty"`
+}
+
+// aiHandler maneja las solicitudes al asistente de IA
+func aiHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != "POST" {
+		http.Error(w, "Método no permitido", http.StatusMethodNotAllowed)
+		return
+	}
+
+	var req AIRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		respondWithError(w, "Datos inválidos", http.StatusBadRequest)
+		return
+	}
+
+	// Validar que el mensaje no esté vacío
+	if req.Message == "" {
+		respondWithError(w, "Mensaje es requerido", http.StatusBadRequest)
+		return
+	}
+
+	// Usar el backend de IA para generar la respuesta
+	response, err := generateAIResponse(req.Message, req.Code)
+	if err != nil {
+		respondWithError(w, fmt.Sprintf("Error al generar respuesta: %v", err), http.StatusInternalServerError)
+		return
+	}
+
+	// Responder con éxito
+	respondWithSuccess(w, map[string]string{
+		"response": response,
+	}, "Respuesta generada exitosamente")
+}
+
+// generateAIResponse llama al script de Python para generar la respuesta de IA
+func generateAIResponse(message, code string) (string, error) {
+	// Crear el script Python programáticamente para evitar problemas de caracteres
+	script := "import google.generativeai as genai\n"
+	script += "import sys\n"
+	script += "import json\n"
+	script += "import re\n\n"
+	script += "# Configura tu API key (RECOMENDADO: usa variable de entorno en produccion)\n"
+	script += "API_KEY = \"AIzaSyD9GGsr8UgltC81I8xCRlPxgQv6YE9Aqas\"  # Usa tu API key real\n"
+	script += "genai.configure(api_key=API_KEY)\n\n"
+	script += "# Selecciona un modelo disponible (gemini-2.5-flash es rapido y eficiente)\n"
+	script += "model = genai.GenerativeModel('gemini-2.5-flash')\n\n"
+	script += "# Recibe el mensaje del usuario y el codigo actual\n"
+	script += "user_message = sys.argv[1] if len(sys.argv) > 1 else \"\"\n"
+	script += "code_context = sys.argv[2] if len(sys.argv) > 2 else \"\"\n\n"
+	script += "# Detecta si el mensaje es una solicitud de modificacion de codigo\n"
+	script += "is_code_modification = any(keyword in user_message.lower() for keyword in [\n"
+	script += "    'cambia', 'modifica', 'agrega', 'anade', 'inserta', 'edita', 'actualiza', 'reemplaza'\n"
+	script += "])\n\n"
+	script += "# Prepara el prompt adaptado segun el tipo de solicitud\n"
+	script += "if is_code_modification:\n"
+	script += "    # Prompt especifico para modificaciones de codigo\n"
+	script += "    prompt = f\"Eres un asistente de programacion especializado en StoreScript, un lenguaje de dominio especifico para crear tiendas en linea.\\n\\nEl usuario quiere modificar su codigo.\\n\\nCodigo actual:\\n{code_context}\\n\\nInstruccion del usuario: {user_message}\\n\\nPor favor, devuelve SOLO el codigo modificado, sin comentarios ni explicaciones adicionales. Asegurate de que el codigo resultante sea valido y funcional en StoreScript.\"\n"
+	script += "else:\n"
+	script += "    # Prompt para consultas generales\n"
+	script += "    prompt = f\"Eres un asistente de programacion especializado en StoreScript, un lenguaje de dominio especifico para crear tiendas en linea. El usuario esta editando un archivo StoreScript.\\n\\nCodigo actual:\\n{code_context}\\n\\nConsulta del usuario: {user_message}\\n\\nResponde de forma clara y concisa, proporcionando sugerencias de codigo o explicaciones relevantes para el contexto de StoreScript.\"\n\n"
+	script += "try:\n"
+	script += "    response = model.generate_content(prompt)\n"
+	script += "    result = response.text\n\n"
+	script += "    # Si es una solicitud de modificacion de codigo, extrae solo el codigo del resultado\n"
+	script += "    if is_code_modification:\n"
+	script += "        # Busca bloques de codigo en el resultado\n"
+	script += "        code_pattern = r'```(?:storescript)?\\\\n(.*?)```'\n"
+	script += "        matches = re.findall(code_pattern, result, re.DOTALL)\n\n"
+	script += "        if matches:\n"
+	script += "            # Devuelve el primer bloque de codigo encontrado\n"
+	script += "            result = matches[0].strip()\n"
+	script += "        else:\n"
+	script += "            # Si no hay bloques de codigo, devuelve el texto completo\n"
+	script += "            result = result.strip()\n\n"
+	script += "    print(result)\n"
+	script += "except Exception as e:\n"
+	script += "    print(f\"Error: {str(e)}\")\n"
+
+	// Escribir el script a un archivo temporal
+	scriptFile := "/tmp/gemini_request.py"
+	err := ioutil.WriteFile(scriptFile, []byte(script), 0644)
+	if err != nil {
+		return "", fmt.Errorf("error creando script temporal: %v", err)
+	}
+
+	// Preparar los argumentos para el script Python
+	args := []string{scriptFile, message, code}
+
+	// Ejecutar el script Python
+	cmd := exec.Command("python3", args...)
+	var out bytes.Buffer
+	var stderr bytes.Buffer
+	cmd.Stdout = &out
+	cmd.Stderr = &stderr
+
+	err = cmd.Run()
+	if err != nil {
+		return "", fmt.Errorf("error ejecutando script Python: %v, stderr: %s", err, stderr.String())
+	}
+
+	response := strings.TrimSpace(out.String())
+	if strings.HasPrefix(response, "Error:") {
+		return "", fmt.Errorf(response)
+	}
+
+	return response, nil
 }
