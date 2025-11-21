@@ -119,7 +119,6 @@ const HTMLTemplate = `
 
     <section class="hero">
         <h2>{{.Config.Nombre}}</h2>
-        <p>Diseña con propósito. Vive con intención.</p>
     </section>
 
     <section class="category-filter">
@@ -160,7 +159,6 @@ const HTMLTemplate = `
     <footer class="footer">
         <div class="footer-content">
             <h3>{{.Config.Nombre}}</h3>
-            <p>Diseña con propósito. Vive con intención.</p>
             <div class="copyright">
                 © 2025 {{.Config.Nombre}}. Todos los derechos reservados.
             </div>
@@ -291,7 +289,6 @@ const CartTemplate = `
     <footer class="footer">
         <div class="footer-content">
             <h3>{{.Config.Nombre}}</h3>
-            <p>Diseña con propósito. Vive con intención.</p>
             <div class="copyright">
                 © 2025 {{.Config.Nombre}}. Todos los derechos reservados.
             </div>
@@ -711,7 +708,6 @@ const CheckoutTemplate = `
     <footer class="footer">
         <div class="footer-content">
             <h3>{{.Config.Nombre}}</h3>
-            <p>Diseña con propósito. Vive con intención.</p>
             <div class="copyright">
                 © 2025 {{.Config.Nombre}}. Todos los derechos reservados.
             </div>
