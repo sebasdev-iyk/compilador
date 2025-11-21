@@ -1081,7 +1081,7 @@ func uploadAssetHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	defer file.Close()
 
-	uploadsDir := filepath.Join("static", "uploads")
+	uploadsDir := filepath.Join("static", "imgs")
 	if err := os.MkdirAll(uploadsDir, 0755); err != nil {
 		http.Error(w, "No se pudo preparar el directorio de uploads", http.StatusInternalServerError)
 		return
