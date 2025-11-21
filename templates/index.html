@@ -490,7 +490,8 @@
             gap: 0.75rem;
         }
 
-        .ai-message, .user-message {
+        .ai-message,
+        .user-message {
             padding: 0.75rem;
             border-radius: 0.5rem;
             max-width: 85%;
@@ -583,8 +584,8 @@
                     </div>
                     <textarea id="codeEditor" class="code-editor" spellcheck="false" wrap="off">tienda {
     config {
-        nombre = "Mi Tienda Excelente" :)
-        moneda = USD :)
+        nombre = "mi supermercado" :)
+        moneda = PEN :)
         idioma = es :)
     }
 
@@ -609,51 +610,52 @@
         }
     }
 
-    categoria "electronicos" {
-        nombre = "Electrónicos" :)
-        descripcion = "Productos electrónicos de última generación" :)
-        seo_titulo = "Electrónicos | Mi Tienda" :)
-        seo_tags = ["electrónicos", "tecnología", "gadgets"] :)
+    categoria "frutas" {
+        nombre = "frutas" :)
+        descripcion = "Variedad de frutas frescas y deliciosas para tu día a día." :)
+        seo_titulo = "Frutas Frescas | Mi Supermercado" :)
+        seo_tags = ["frutas", "frescas", "deliciosas", "saludables", "temporada"] :)
     }
 
-    categoria "ropa" {
+    categoria "verdura" {
         nombre = "Ropa" :)
-        descripcion = "Ropa moderna y elegante" :)
-        seo_titulo = "Ropa | Mi Tienda" :)
-        seo_tags = ["ropa", "moda", "vestimenta"] :)
+        descripcion = "Frescas y variadas verduras de temporada." :)
+        seo_titulo = "Verduras Frescas | Mi Supermercado" :)
+        seo_tags = ["verduras", "hortalizas", "frescas", "saludables"] :)
     }
 
-    producto "smartphone" {
-        nombre = "Smartphone XYZ" :)
-        descripcion = "Teléfono inteligente con cámara de 48MP" :)
-        categoria = electronicos :)
-        imagen = "https://via.placeholder.com/300x200/3498db/ffffff?text=Smartphone" :)
+    producto "cebolla" {
+        nombre = "cebolla" :)
+        descripcion = "cebolla normal" :)
+        categoria = verdura :)
+        imagen = "/static/imgs/cebolla.jpeg" :)
         precio = 299.99 :)
         stock = 50 :)
         seo_titulo = "Smartphone XYZ | Mi Tienda" :)
         seo_tags = ["smartphone", "teléfono", "tecnología"] :)
     }
 
-    producto "laptop" {
-        nombre = "Laptop ABC" :)
-        descripcion = "Laptop potente para trabajo y gaming" :)
-        categoria = electronicos :)
-        imagen = "https://via.placeholder.com/300x200/2ecc71/ffffff?text=Laptop" :)
-        precio = 899.99 :)
-        stock = 25 :)
-        seo_titulo = "Laptop ABC | Mi Tienda" :)
-        seo_tags = ["laptop", "computadora", "gaming"] :)
+    producto "platano" {
+        nombre = "platano" :)
+        descripcion = "Plátano fresco y delicioso" :)
+        categoria = frutas :)
+        imagen = "/static/imgs/platano.jpg" :)
+        precio = 1.50 :)
+        stock = 80 :)
+        seo_titulo = "Plátano Fresco | Mi Supermercado" :)
+        seo_tags = ["platano", "fruta", "saludable"] :)
     }
 
-    producto "camiseta" {
-        nombre = "Camiseta Premium" :)
-        descripcion = "Camiseta de algodón 100% premium" :)
-        categoria = ropa :)
-        imagen = "https://via.placeholder.com/300x200/e74c3c/ffffff?text=Camiseta" :)
-        precio = 29.99 :)
-        stock = 100 :)
-        seo_titulo = "Camiseta Premium | Mi Tienda" :)
-        seo_tags = ["camiseta", "ropa", "algodón"] :)
+ 
+    producto "sandia" {
+        nombre = "Sandía" :)
+        descripcion = "Sandía fresca y jugosa, ideal para el verano." :)
+        categoria = frutas :)
+        imagen = "/static/imgs/sandia.jpeg" :)
+        precio = 6.99 :)
+        stock = 25 :)
+        seo_titulo = "Sandía Jugosa | Mi Supermercado" :)
+        seo_tags = ["sandia", "fruta", "verano", "jugosa"] :)
     }
 }</textarea>
                 </div>
@@ -687,7 +689,8 @@
                 <input type="file" id="assetFileInput" accept="image/*">
                 <button id="uploadAssetBtn" class="btn-small" type="button">Subir imagen</button>
             </div>
-            <div style="font-size: 0.75rem; color: #6b7280;">Haz clic en "Copiar" para insertar la ruta en el código.</div>
+            <div style="font-size: 0.75rem; color: #6b7280;">Haz clic en "Copiar" para insertar la ruta en el código.
+            </div>
             <div id="assetsList" class="assets-list"></div>
         </div>
     </div>
@@ -713,7 +716,8 @@
             </div>
         </div>
         <div class="ai-chat-input-area">
-            <textarea id="aiChatInput" class="ai-chat-input" placeholder="Escribe tu pregunta o solicitud para ayudarte con el código..."></textarea>
+            <textarea id="aiChatInput" class="ai-chat-input"
+                placeholder="Escribe tu pregunta o solicitud para ayudarte con el código..."></textarea>
             <button id="aiChatSendBtn" class="btn-main btn-secondary">
                 <span id="aiChatBtnIcon">➤</span>
             </button>

@@ -178,10 +178,10 @@ func main() {
 
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
-	fmt.Println("Servidor iniciado en http://localhost:8030")
-	fmt.Println("Editor en http://localhost:8030/")
-	fmt.Println("Tienda en http://localhost:8030/store")
-	fmt.Println("Abre tu navegador y visita http://localhost:8030")
+	fmt.Println("Servidor iniciado en http://localhost:8060")
+	fmt.Println("Editor en http://localhost:8060/")
+	fmt.Println("Tienda en http://localhost:8060/store")
+	fmt.Println("Abre tu navegador y visita http://localhost:8060")
 
 	err := http.ListenAndServe(":8060", nil)
 	if err != nil {
