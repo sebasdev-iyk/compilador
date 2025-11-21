@@ -586,20 +586,26 @@ document.addEventListener('DOMContentLoaded', function () {
                 assetsList.querySelectorAll('.btn-copy-path').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const path = btn.getAttribute('data-path');
-                        const line = `imagen = "${path}" :)`;
+                        // const line = `imagen = "${path}" :)`; // Ya no insertamos en el editor
 
                         if (navigator.clipboard) {
-                            navigator.clipboard.writeText(path).catch(() => {});
-                        }
+                            navigator.clipboard.writeText(path).then(() => {
+                                // Feedback visual
+                                const originalText = btn.textContent;
+                                btn.textContent = '¡Copiado!';
+                                btn.classList.add('btn-success'); // Opcional: añadir clase de éxito si existe o estilo inline
 
-                        if (codeEditor) {
-                            const start = codeEditor.selectionStart;
-                            const end = codeEditor.selectionEnd;
-                            const value = codeEditor.value;
-                            codeEditor.value = value.slice(0, start) + line + value.slice(end);
-                            codeEditor.focus();
-                            codeEditor.selectionStart = codeEditor.selectionEnd = start + line.length;
-                            updateLineNumbers();
+                                setTimeout(() => {
+                                    btn.textContent = originalText;
+                                    btn.classList.remove('btn-success');
+                                }, 2000);
+                            }).catch(err => {
+                                console.error('Error al copiar al portapapeles:', err);
+                                alert('No se pudo copiar al portapapeles');
+                            });
+                        } else {
+                            // Fallback para navegadores antiguos o contextos no seguros
+                            alert('Tu navegador no soporta copiado automático. Ruta: ' + path);
                         }
                     });
                 });
@@ -880,7 +886,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 } else {
                     // Success - show HTML in iframe
                     const html = result.isJson ? result.data.html : result.data;
-                    
+
                     // Create or get the preview iframe
                     let iframe = previewContent.querySelector('iframe');
                     if (!iframe) {
@@ -894,13 +900,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         previewContent.style.overflow = 'hidden'; // Prevent double scrollbars
                         previewContent.appendChild(iframe);
                     }
-                    
+
                     // Write the HTML to the iframe
                     const iframeDoc = iframe.contentWindow.document;
                     iframeDoc.open();
                     iframeDoc.write(html);
                     iframeDoc.close();
-                    
+
                     // Add styles to make the iframe content fill the container
                     const style = document.createElement('style');
                     style.textContent = `
@@ -915,7 +921,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                     `;
                     iframeDoc.head.appendChild(style);
-                    
+
                     // Execute any scripts in the iframe
                     executeEmbeddedScripts(iframe.contentDocument);
                 }

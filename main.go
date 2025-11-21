@@ -183,7 +183,7 @@ func main() {
 	fmt.Println("Tienda en http://localhost:8030/store")
 	fmt.Println("Abre tu navegador y visita http://localhost:8030")
 
-	err := http.ListenAndServe(":8030", nil)
+	err := http.ListenAndServe(":8060", nil)
 	if err != nil {
 		fmt.Printf("Error al iniciar servidor: %v\n", err)
 	}
