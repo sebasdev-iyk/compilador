@@ -295,9 +295,10 @@ const CSSStyles = `
         }
 
         .producto-image-container {
-            aspect-ratio: 1;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1rem;
             background-color: #f9fafb;
-            margin-bottom: 1rem;
             overflow: hidden;
         }
 
